@@ -1,1087 +1,131 @@
 <!DOCTYPE html>
 
-<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Nos Missions - Quboor</title><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Cairo:wght@300;400;600;700&amp;family=Amiri:wght@400;700&amp;family=Scheherazade+New:wght@400;700&amp;display=swap" rel="stylesheet"/><link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cairo:wght@400;500;600;700&amp;family=Source+Serif+4:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><style>
-
-
-                :root {
-            --text-color: #fffefb;  /* Couleur du text de base en mode normal  */
-            --background-color: #fffefb;
-            --accent-color: #fffefb;
-
-            --primary-color: #244c3d; /* Couleur principale gris bleu */
-            --secondary-color: #fffdf6; /* Couleur principale pale orange */
-            --third-color: #f4dfd1; /* Couleur principale pale bleu */
-            --fifth-color: #142c23; /* Dark - fond gros bleu fonce*/
-
-            --fourth-color: #000000; /* Couleur principale */
-            --sixth-color: #000000; /* Couleur principale  */
-            --seventh-color: #000000; /* Couleur principale  */
-            --eighth-color: #000000; /* Couleur principale  */
-
-            --ninth-color: #34634f; /* Couleurbleu details */
-            --tenth-color: #8b602c; /* Couleur principale */
-
-        }
-
-
-
-        .top-nav {
-  position: fixed;
-  display: flex;
-  align-items: center;
-  background-color: var(--primary-color);
-  color: var(--text-color);
-  height: 50px;
-  width: 100%;
-  position: relative;
-  box-sizing: border-box;
-}
-
-.top-nav{
-  position: fixed;
-  max-width:1100px;
-
-  width: 90%;
-  height: 10%;
-  margin-top: 5%;
-  margin-left: 5%;
-  margin-right : 5%;
-  border-radius:7px;
-
-background: linear-gradient(135deg, #244c3d, #142c23);
-  color:var(--card-bg);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:8px 16px;
-  box-shadow:none;
-  z-index:1000;
-}
-.top-nav{
-    animation: floatNav 6s ease-in-out infinite;
-}
-
-@keyframes floatNav{
-    0%{ transform: translateY(0px); }
-    50%{ transform: translateY(-3px); }
-    100%{ transform: translateY(0px); }
-}
-
-
-.page {
-    opacity: 1;
-    transition: opacity 0.35s ease;
-}
-
-.page.fade-out {
-    opacity: 0;
-}
-
-    body.dark-mode .top-nav,
-    body.dark-mode .sidebar {
-      background-color: var(--primary-color);
-    }
-
-
-        html, body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: var(--secondary-color);
-            background: linear-gradient(0deg, #f5f5f5, #f5eee7);
-            margin: 0;
-            padding: 0;
-            text-align: justify;
-            overflow-x: hidden;
-        }
-
-body::before{
-  content:"";
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:35px;
-background: linear-gradient(0deg, #f5f5f5, #f5eee7);  z-index:999;
-}
-
-
-
-
-
-/* Top nav (copied structure used elsewhere) */
-
-
-.top-nav h1 {
-  position: fixed;
-  max-width:1100px;
-
-  width: 90%;
-  height: 10%;
-  margin-top: 3%;
-  margin-left: 5%;
-  margin-right : 5%;
-  border-radius:7px;
-
-  background:var(--nav-bg);
-  color:var(--card-bg);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:8px 16px;
-  box-shadow:none;
-  z-index:1000;
-}
-
-.logo {
-  height: 47px;
-  margin-right: 1px;
-  margin-top: 4px;
-}
-
-    h1 {
-    font-size: 1.5em;
-    font-weight: bold;
-    color: var(--primary-color);
-    margin-bottom: 20px;
-    display: block;
-    text-align: center;    }
-
-.menu-btn {
-  font-size: 24px;
-  background: none;
-  border: none;
-  color: var(--text-color);
-  cursor: pointer;
-  z-index: 1; /* Ensure it's clickable */
-}
-
-
-    .nav-right-controls {
-      position: absolute;
-      right: 20px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .dark-mode-toggle-btn {
-      font-size: 0px;
-      background: none;
-      border: none;
-      color: var(--text-color);
-      cursor: pointer;
-    }
-
- 
-
-    .sidebar a i {
-      margin-right: 15px;
-    }
-
-    .closebtn {
-      position: absolute;
-      top: 10px;
-      right: 20px;
-      font-size: 30px;
-      color: var(--text-color);
-      cursor: pointer;
-        }
-
-    #audio-player-container {
-      width: 100%;
-      background-color: var(--primary-color);
-      color: var(--text-color);
-      padding: 5px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .player-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    #play-pause-btn {
-      background: none;
-      border: 1px solid var(--text-color);
-      color: var(--text-color);
-      width: 36px;
-      height: 36px;
-      border-radius:7px;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #play-pause-btn:hover {
-      background-color: var(--text-color);
-      color: var(--primary-color);
-    }
-
-    .volume-control {
-      display: flex;
-      align-items: center;
-    }
-
-    .volume-control i {
-      margin-right: 8px;
-    }
-
-    #volume-slider {
-      width: 70px;
-      height: 3px;
-      background: #65786b;
-      border-radius:7px;
-      cursor: pointer;
-    }
-
-    #volume-slider::-webkit-slider-thumb,
-    #volume-slider::-moz-range-thumb {
-      width: 12px;
-      height: 12px;
-      background: var(--text-color);
-      border-radius:7px;
-      border: none;
-    }
-
-    body.dark-mode {
-      background-color: var(--primary-color);
-      color: var(--primary-color);
-    }
-
-
-    body.dark-mode .sidebar a:hover {
-      background-color: #333;
-    }
-
-    body.dark-mode #audio-player-container {
-      background-color: #203a2e;
-    }
-
-    body.dark-mode #play-pause-btn {
-      border-color: var(--secondary-color);
-      color: var(--secondary-color);
-    }
-
-    body.dark-mode #play-pause-btn:hover {
-      background-color: #e0e0e0;
-      color: #203a2e;
-    }
-
-    body.dark-mode #volume-slider {
-      background: #444;
-    }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-    .section {
-      background-color: var(--secondary-color);
-      padding: 30px;
-      border-radius:7px;
-      margin-bottom: 30px;
-      box-shadow:none;
-    }
-
-    .goal {
-      margin-bottom: 20px;
-    }
-
-    .progress-bar {
-      height: 20px;
-      background: var(--text-color);
-      border-radius:7px;
-      overflow: hidden;
-    }
-
-    .progress {
-      height: 100%;
-      background-color: var(--accent-color);
-      text-align: right;
-      padding-right: 5px;
-      color: var(--primary-color);
-      font-size: 0.8em;
-      line-height: 20px;
-    }
-
-    .cta-button {
-      background-color: var(--primary-color);
-      color: var(--secondary-color);
-      width: 90%;
-      text-align: center;
-      padding: 12px 25px;
-      border-radius:7px;
-      text-decoration: none;
-      display: inline-block;
-      margin-top: 20px;
-    }
-
-    h222{
-    color: var(--secondary-color);
-    border-radius:7px;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    margin-bottom: 20px;
-    display: block;
-    text-align: justify;
-    font-size: 13px;
-    }
-
-    .cta-button:hover {
-      background-color: var(--sixth-color);
-    }
-
-    .bank-details {
-      background-color: var(--secondary-color);
-      padding: 20px;
-      border-radius:7px;
-      margin-top: 20px;
-      font-size: 0.95em;
-      line-height: 1.6;
-      border: 1px solid #ccc;
-    }
-
-    h23 {
-    font-size: 1em;
-    color: var(--primary-color);
-    margin-bottom: 20px;
-    display: block;
-    text-align: justify;
-}
-
-
-   h3 {
-    font-size: 1em;
-    color: var(--primary-color);
-    margin-bottom: 20px;
-    display: block;
-    text-align: justify;
-}
-
-    body {
-      margin: 0;
-            font-family: 'Inter', sans-serif;      background-color: var(--background-color);
-      color: var(--text-color);
-    }
-
-    body.mode-jour {
-  --background: linear-gradient(0deg, #f5f5f5, #f5eee7);
-  --text-color: #222222;
-  --accent-color: --primary-color;
-}
-
-body.mode-nuit {
-  --background-color: #121212;
-  --text-color: secondary-color;
-  --secondary-color: #394c40;
-  --accent-color: #394c40;
-}
-
-    header {
-      background-color: var(--secondary-color);
-      padding: 1em;
-      text-align: center;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 2.2em;
-      color: var(--text-color);
-    }
-
-    main {
-      max-width: 900px;
-      margin-top: 90px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5em;
-      padding: 1em;
-    }
-
-    .step-indicator {
-      text-align: center;
-      font-size: 1.1em;
-      font-weight: bold; 
-      color: var(--secondary-color);
-          backdrop-filter: blur(4px);
-    }
-
-    .step {
-      display: none;
-background: linear-gradient(135deg, #244c3d, #142c23);      padding: 1em;
-      border-radius:7px;
-    }
-
-    .step.active {
-      display: block;
-      color: var(--secondary-color);
-      font-size: large;
-    }
-
-    .form-group {
-      margin-bottom: 1em;
-    }
-
-    label {
-      display: block;
-      font-size: medium;
-      color: var(--secondary-color);
-          backdrop-filter: blur(4px);
-    }
-    
-
-    input[type="text"],
-    input[type="date"],
-    input[list] {
-      width: 100%;
-      padding: 0.6em;
-      border-radius:7px;
-      border: none;
-      background-color: var(--secondary-color);
-      color: #222;
-      font-size: medium;
-          backdrop-filter: blur(4px);
-    }
-
-    input[readonly] {
-      background-color: #ccc;
-      cursor: not-allowed;
-    }
-
-    button {
-     background: #294a3b;
-      color: var(--secondary-color);
-      border: none;
-      padding: 0.7em 0.9em;
-      font-size: 1em;
-      border-radius:7px;
-      cursor: pointer;
-      margin: 0.5em 0.3em;
-          backdrop-filter: blur(4px);
-    }
-
-#buttonback {
-  position: fixed;        /* reste visible même au scroll */
-  top:35px;
-  left: 19px;
-  z-index: 9999;          /* au-dessus de tout */
-  
-  color: var(--secondary-color);
-  border: none;
-  padding: 0.6em 0.9em;
-  font-size: 1em;
-  border-radius:7px;
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-}
-
-
-
-    .controls {
-      text-align: center;
-      margin-top: 1.5em;
-
-    }
-
-    .photo-preview {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .thumbnail-container {
-      position: relative;
-      display: inline-block;
-    }
-
-    .thumbnail-container img {
-      width: 90px;
-      height: auto;
-      border-radius:7px;
-      border: 2px solid var(--accent-color);
-    }
-
-    .delete-btn {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      background: crimson;
-      color: var(--secondary-color);
-      border-radius:7px;
-      border: none;
-      width: 20px;
-      height: 20px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-.note {
-  font-size: 14px;
-  line-height: 1.5;
-  padding: 1em 1.2em;
-  margin-top: 1em;
-
-  background: #f8e6db;
-
-  color: #8b602c; /* orange doux */
-  
-  border-radius:7px;
-
-  /* Effet fondu dans l'entourage */
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-
-  box-shadow:none;
-
-}
-
-    .thank-you {
-      text-align: center;
-      display: none;
-      color: var(--primary-color);
-    }
-
-    .thank-you.active {
-      display: block;
-    }
-
-    .profile-pic {
-      width: 120px;
-      height: 120px;
-      object-fit: cover;
-      border-radius:7px;
-      border: 4px solid var(--text-color);
-      display: block;
-      margin: 0 auto 1em;
-    }
-
-    .top-close {
-  position: absolute;
-  top: 10px;
-  right: 20px;
-  font-size: 30px;
-  color: var(--secondary-color);
-  background: none;
-  cursor: pointer;
-        z-index: -5;
-
-    }
-
-    /* New: Nav Bar and Sidebar Styles */
-    nav.top-nav {
-
-  display: flex;
-  align-items: center;
-  background-color: var(--primary-color);
-  color: var(--text-color);
-  height: 74px;
-  width: 90%;
-  position: fixed;
-  box-sizing: border-box;
-    }
-
-    nav.top-nav img.logo {
-    height: 47px;
-  margin-right: -15px;
-  margin-top: -1px;
-}
-
-    .dark-toggle-btn {
-      background: none;
-      border: none;
-      font-size: 0px;
-      cursor: pointer;
-            z-index: 5000;
-
-    }
-
-
-
-
-
-
-    .stage {
-      text-align: center;
-      padding: 2em 1em;
-    }
-
-    .stage h2 {
-      margin-bottom: 0.6em;
-    }
-
-    .initial-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .initial-stage img {
-      margin-bottom: 1em;
-    }
-
-    .initial-stage p {
-      font-size: 1.2em;
-      margin-bottom: 1em;
-    }
-
-    .initial-controls {
-      display: flex;
-      gap: 1em;
-      justify-content: center;
-      margin-top: 1em;
-    }
-
-    .error-message {
-      background-color: #ffebee;
-      color: #c62828;
-      font-weight: bold;
-      padding: 1em;
-      text-align: center;
-      border: 1px solid #b71c1c;
-      border-radius:7px;
-      margin-top: 1em;
-    }
-
-    /* Localisation buttons */
-    .location-controls {
-      display: flex;
-      gap: 10px;
-      flex-grow: 1;
-    }
-
-    #getLocationBtn,
-    #clearLocationBtn {
-      background-color: #78613b;
-      color: var(--secondary-color);
-      border: none;
-      font-size: 1em;
-      padding: 0.6em;
-      border-radius:7px;
-      width: 100%;
-      max-width: 45px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #getLocationBtn svg,
-    #clearLocationBtn svg {
-      width: 20px;
-      height: 20px;
-      fill: var(--secondary-color);
-    }
-
-    #localisation {
-      flex-grow: 1;
-    }
-
-    /* Updated system pop-up overlay */
-    .popup-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-    }
-
-    .darkIcon{
-      color: var(--secondary-color);
-    }
-
-    .popup-box {
-      background: var(--secondary-color);
-      color: var(--tooltip-color);
-      padding: 0.5em;
-      border-radius:7px;
-      width: 90%;
-      max-width: 400px;
-      text-align: center;
-      box-shadow:none;
-    }
-
-    .popup-box p {
-      margin-bottom: 1.5em;
-      font-size: 1.1em;
-    }
-
-    .popup-box button {
-      padding: 0.6em 1em;
-      border-radius:7px;
-      margin: 0 0.5em;
-      font-size: 1em;
-      border: none;
-      cursor: pointer;
-      background: var(--primary-color);
-      color: var(--secondary-color);
-    }
-
-    #initialStage .stage-message {
-    background: linear-gradient(135deg, #244c3d, #142c23);
-    box-shadow:none;  
-    padding: 1.2em;
-      border-radius:7px;
-      max-width: 450px;
-      font-size: 1.1em;
-      line-height: 1.6;
-      color: var(--secondary-color);
-      text-align: left;
-    }
-
-    .bullet-list {
-  color: var(--secondary-color);
-  text-align: center;
-      font-size: medium;
-          backdrop-filter: blur(4px);
-}
-
-.home-btn {
-  position: fixed;
-  z-index: 9999;
-
-  color: var(--secondary-color);
-  border: none;
-  font-size: 16px;
-  border-radius:7px;
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  gap: 8px;
-   animation: pulse 2s infinite ease-in-out;
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.30);
-    }
-    100% {
-        transform: scale(1);
-    }
-}
-
-/* Pour que le SVG suive la taille du texte */
-.home-btn svg {
-  margin-top: 2px;
-  width: 25px;
-  height: 25px;
-}
-  </style><style>html[dir=rtl] body{font-family:Cairo,sans-serif} html[dir=rtl] #initialStage .stage-message{text-align:right} main{margin-inline:auto;padding-top:100px;margin-top:0} nav.top-nav{top:0;left:0;right:0;margin-inline:auto} input{box-sizing:border-box;min-width:0} .popup-box{color:#294a3b} button:disabled{opacity:.45}</style><style>
-:root{--ink:#244c3d;--muted:#586b60;--brand:#34634f;--paper:#fff;--line:#e4d8c6}*{box-sizing:border-box}html,body{background:#f5f5f5;color:var(--ink);text-align:start}body:before{display:none}nav.top-nav{height:68px;max-width:900px;margin-top:16px;background:#244c3d;border-radius:7px;animation:none;box-shadow:none}main{max-width:760px;padding:110px 20px 125px;margin:0 auto}.stage{padding:24px 0}.welcome{background:white;border:1px solid var(--line);border-radius:7px;padding:44px 24px;width:100%;box-shadow:none}.welcome h1{font-size:clamp(24px,5vw,36px);color:var(--ink);margin:18px 0 8px}.welcome p{color:var(--muted);font-size:16px}.welcome-icon{display:grid;place-items:center;background:#f3c8b2;color:var(--brand);width:72px;height:72px;border-radius:7px;margin:auto;font-size:30px}.note,#initialStage .stage-message{display:none!important}.step{background:white;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:clamp(20px,4vw,36px);box-shadow:none}.step.active{color:var(--ink);animation:enter .24s ease-out}.step-indicator{color:var(--ink);font-size:24px;text-align:start;margin-bottom:26px;backdrop-filter:none}.form-group{margin-bottom:20px}label{color:var(--muted);font-size:13px;font-weight:600;margin-bottom:7px;backdrop-filter:none}input[type=text],input[type=date],input[list]{background:#faf6f1;border:1px solid var(--line);border-radius:7px;padding:13px 15px;min-height:48px;color:var(--ink);outline:none}input:focus{border-color:var(--brand);box-shadow:none}input[readonly]{background:#f4e5da}button{font-family:inherit;font-weight:600;border-radius:7px;background:var(--brand);color:white;min-height:44px;backdrop-filter:none}#cancelBtn,#cancelInitial,#backBtn{background:white;color:var(--ink);border:1px solid var(--line)}.controls{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:20px}.controls button{margin:0}#nextBtn{margin-inline-start:auto;min-width:110px}.progress-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 24px}.progress-item{display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center;color:var(--muted);font-size:11px}.progress-item b{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:#e8dfcf;color:var(--muted)}.progress-item.active b,.progress-item.done b{background:var(--brand);color:white}.progress-item.active{color:var(--brand);font-weight:700}.progress-item:after{content:'';height:4px;width:100%;background:#e4d8c6;border-radius:7px}.progress-item.active:after,.progress-item.done:after{background:var(--brand)}#assistant{position:fixed;inset-inline-end:20px;bottom:20px;z-index:2000;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:calc(100vw - 40px)}#tipToggle{display:flex;align-items:center;gap:9px;border-radius:7px;padding:10px 17px;margin:0;background:#244c3d;box-shadow:none}.pin{font-size:25px;display:inline-block;animation:pinWiggle 3s infinite;transform-origin:bottom center}#tipBubble{width:min(350px,calc(100vw - 40px));background:white;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:18px;box-shadow:none;font-size:14px;line-height:1.65}#tipBubble[hidden]{display:none}.tip-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.tip-head button{background:#f4e5da;color:var(--ink);min-height:32px;width:32px;padding:0;margin:0;font-size:20px}.gallery-hint{display:none;text-align:center;background:white;border-radius:7px;padding:24px;color:var(--muted)}.gallery-hint i{font-size:32px;color:var(--brand)}.popup-box{background:white;color:var(--ink);padding:24px;border-radius:7px}.thank-you{color:var(--ink)}@keyframes pinWiggle{0%,65%,100%{transform:rotate(0)}75%{transform:rotate(-18deg) translateY(-4px)}85%{transform:rotate(12deg)}}@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.pin,.step.active{animation:none}}@media(max-width:480px){main{padding-inline:14px}.controls button{font-size:13px;padding:10px}.progress-item{font-size:10px}}
-</style><style>.intro-item{display:flex;align-items:flex-start;gap:14px;text-align:start;padding:14px 0;border-bottom:1px solid var(--line)}.intro-item b{background:#f3c8b2;color:var(--brand);border-radius:7px;padding:8px 14px}.intro-item p{margin:4px 0;font-size:14px}.manual-card,.gps-details{background:#faf6f1;border-radius:7px;padding:15px;margin-top:12px}.gps-row,.gallery-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gps-row input{flex:1;min-width:120px}.gps-row button{margin:0}.manual-card small{color:var(--muted)}#photoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}#photoGrid div{position:relative}#photoGrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}#photoGrid button{position:absolute;top:3px;inset-inline-end:3px;background:#294a3b;padding:0;width:30px;min-height:30px}#mailOptions{padding:16px;background:#f6e5d8;border-radius:7px;margin-top:15px}#mailOptions[hidden]{display:none}</style><style>
-.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 8px}.intro-grid .intro-item{display:flex;flex-direction:column;gap:12px;padding:18px 14px;border:1px solid #e4d8c6;border-radius:7px;background:linear-gradient(145deg,#fff,#fcf3ed);box-shadow:none;min-width:0}.intro-grid .intro-item b{display:grid;place-items:center;width:44px;height:44px;padding:0;font-size:20px}.intro-grid .intro-item strong{font-size:16px}.intro-grid .intro-item p{line-height:1.55;color:var(--muted);font-size:13px}.gps-summary{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:7px;background:#f7eee5}.gps-summary .form-group{margin:0}.gps-summary #timestamp{font-size:13px;color:var(--muted)}.gps-summary .gps-details{padding:0;margin-top:8px;white-space:pre-line}.photo-carousel{margin-top:12px}.carousel-toolbar{display:flex;justify-content:flex-end;gap:6px}.carousel-toolbar button{width:38px;height:38px;padding:0;margin:0;border-radius:7px;font-size:25px;line-height:1;background:#f3c8b2;color:var(--brand)}#photoGrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:8px 2px 14px;scrollbar-width:thin;scrollbar-color:#c49a54 transparent}#photoGrid>div{flex:0 0 clamp(130px,32%,220px);scroll-snap-align:start;border-radius:7px;overflow:hidden;background:#f3c8b2;box-shadow:none}#photoGrid img{display:block;aspect-ratio:4/5;width:100%;object-fit:cover}#photoGrid button{top:8px;inset-inline-end:8px;border-radius:7px;background:#244c3dcc;color:white}#photoGrid:empty::after{content:'＋';display:grid;place-items:center;width:100%;min-height:110px;border:1px dashed #d8bd94;border-radius:7px;color:#99743e;font-size:28px}.gallery-actions button{flex:1;min-width:125px}
-</style><style>.gallery-description{font-size:14px;line-height:1.65;color:var(--muted);margin:-12px 0 20px}.gallery-add{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0}.gallery-add button{display:grid;place-items:center;width:52px;height:52px;min-height:0;padding:0;margin:0;border-radius:7px;font-size:22px}.gallery-add #photoActions{display:flex;gap:12px;animation:enter .2s ease-out}.gallery-add #photoActions[hidden]{display:none}.gallery-add #photoActions button{background:transparent;color:var(--brand);border:1px solid var(--line)}.gallery-add button:disabled{opacity:.35;cursor:not-allowed}#photoGrid:empty::after{content:none}#photoGrid:empty{padding:0}.photo-carousel:has(#photoGrid:empty) .carousel-toolbar{display:none}#photoCount{font-size:12px;color:var(--muted)}</style><style>
-#initialStage{padding:10px 0}
-#initialStage .welcome{padding:20px 14px;border-radius:7px}
-#initialStage .welcome h1{margin:0 0 6px;font-size:clamp(20px,4.5vw,30px)}
-#initialStage .welcome>p{margin:0 0 10px;font-size:14px;line-height:1.45}
-#initialStage .intro-grid{gap:7px;margin:10px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}
-#initialStage .intro-grid .intro-item{display:grid;grid-template-columns:35.2px minmax(0,1fr);align-items:center;column-gap:7px;row-gap:5px;padding:9px;border-radius:7px}
-#initialStage .intro-item>div{display:contents}
-#initialStage .intro-item b{width:35.2px;height:35.2px;font-size:16px;border-radius:7px;grid-column:1;grid-row:1}
-#initialStage .intro-item strong{grid-column:2;grid-row:1;font-size:clamp(12px,3.4vw,16px);line-height:1.2;overflow-wrap:anywhere}
-#initialStage .intro-item p{grid-column:1/-1;margin:0;font-size:12px;line-height:1.4}
-#initialStage .initial-controls{margin-top:8px;gap:6px}
-#initialStage .initial-controls button{margin-top:4px;margin-bottom:0}
-</style><style>#tipToggle{width:52px;height:52px;padding:0;justify-content:center}#tipLabel{display:none!important}#tipBubble{background:#f8e6db;color:#8b602c;border-color:#e5c8ae}#tipBubble .tip-head button{color:#8b602c;background:transparent}.uid-help,.map-help{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:7px}.map-card{border:1px solid var(--line);border-radius:7px;padding:10px;background:#fff}.map-toolbar{display:flex;justify-content:flex-end;margin-bottom:8px}.map-toolbar button{width:36px;min-height:36px;padding:0;margin:0}#graveMap{width:100%;aspect-ratio:1;z-index:1;border-radius:7px;background:#e7e8d9}#manualPanel{margin-bottom:10px}#manualPanel[hidden]{display:none}.grave-pin{background:none;border:none}.grave-pin i{color:#34634f;font-size:38px;filter:drop-shadow(0 2px 2px white)}.leaflet-container button{min-height:0}</style><style>nav.top-nav{direction:ltr;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:0 12px;z-index:2100}nav.top-nav img.logo{justify-self:center;margin:0;max-width:100%;object-fit:contain}#menuToggle,#themeToggle,#drawerClose{background:transparent;color:inherit;width:44px;height:44px;min-height:0;margin:0;padding:0;font-size:21px;display:grid;place-items:center}nav.top-nav{color:white}#drawerOverlay{position:fixed;inset:0;background:#0007;z-index:2999}#drawerOverlay[hidden]{display:none}#siteDrawer{position:fixed;left:0;top:0;bottom:0;width:min(320px,86vw);background:var(--paper);color:var(--ink);z-index:3000;transform:translateX(-105%);transition:transform .28s ease;display:flex;flex-direction:column;padding:22px;box-shadow:none;overflow:auto}#siteDrawer.open{transform:translateX(0)}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;font-size:23px}.drawer-links{display:grid;gap:6px}.drawer-links a{display:flex;align-items:center;gap:14px;padding:14px;border-radius:7px;color:var(--ink);text-decoration:none}.drawer-links a i{width:24px;text-align:center;color:var(--brand)}.drawer-links a:hover,.drawer-links a[aria-current]{background:var(--line)}.drawer-language{margin-top:auto;padding-top:24px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.drawer-language button{margin:0}html[data-theme=dark]{--ink:#f7efe2;--muted:#c8c9b9;--paper:#233d31;--line:#496052;--brand:#47765e;color-scheme:dark}html[data-theme=dark],html[data-theme=dark] body{background:#14271f;color:var(--ink)}html[data-theme=dark] :is(.welcome,.step,.intro-grid .intro-item,.map-card,.manual-card,.gps-details,.popup-box,.gallery-hint){background:var(--paper);color:var(--ink);border-color:var(--line)}html[data-theme=dark] :is(input,select,textarea,#cancelBtn,#backBtn,#cancelInitial){background:#1b3026;color:var(--ink);border-color:var(--line)}html[data-theme=dark] .intro-grid .intro-item b{background:#385544;color:#f3c8b2}html[data-theme=dark] .progress-item b{background:#3a5143;color:var(--ink)}html[data-theme=dark] .progress-item.active b,html[data-theme=dark] .progress-item.done b{background:var(--brand)}@media(prefers-reduced-motion:reduce){#siteDrawer{transition:none}}</style><style>.gps-summary[hidden]{display:none!important}.gps-top{display:flex;align-items:center;gap:6px;direction:ltr}.gps-top #localisation{flex:1;min-width:0;width:0;margin:0;font-size:12px;padding:8px}.gps-top .location-controls{display:flex;flex:0 0 auto;gap:5px}.gps-top button{width:36px;height:40px;min-height:40px;padding:0;margin:0}.review-card{border:1px solid var(--line);border-radius:7px;padding:14px;margin-bottom:12px}.review-card h3{margin:0 0 10px;color:var(--brand);font-size:16px}.review-line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.review-line span{color:var(--muted)}.review-line b{overflow-wrap:anywhere;text-align:end}.review-photos{display:flex;overflow-x:auto;gap:8px}.review-photos img{width:110px;height:110px;object-fit:cover;border-radius:7px}</style><style>#thankYou{position:fixed;inset:0;z-index:10000;background:rgba(20,39,31,.58);padding:16px;align-items:center;justify-content:center;backdrop-filter:blur(5px)}#thankYou.active{display:flex}.confirmation-card{width:min(440px,100%);max-height:90vh;overflow:auto;background:var(--paper,#fff);color:var(--ink,#244c3d);border:1px solid var(--line);border-radius:7px;padding:24px;text-align:center;box-shadow:none}.confirmation-card h2{font-size:23px;margin:12px 0}.confirmation-card p{font-size:14px;line-height:1.6;margin:10px 0;color:inherit}.confirmation-icon{display:grid;place-items:center;width:52px;height:52px;margin:auto;border-radius:7px;background:#f3c8b2;color:#34634f;font-size:24px}#closeConfirmation{width:100%;margin:12px 0 0;background:#34634f;color:white}html[data-theme=dark] .confirmation-card{background:#20382c;color:#f7efe2}</style><style>html[dir] #siteDrawer{left:0!important;right:auto!important;inset-inline-start:auto;inset-inline-end:auto;left:0!important;transform:translateX(-105%)}html[dir] #siteDrawer.open{transform:translateX(0)}.drawer-language #language{direction:ltr;display:grid;grid-template-columns:1fr 1fr;position:relative;gap:0;padding:3px;min-height:36px;width:160px;background:var(--line);border:0;border-radius:7px;color:var(--ink);box-shadow:none;font-size:12px}.drawer-language #language span{position:relative;z-index:1;padding:7px 4px;text-align:center;transition:color .2s}.drawer-language #language::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:7px;background:#34634f;transition:transform .2s}.drawer-language #language[aria-checked=true]::before{transform:translateX(100%)}.drawer-language #language[aria-checked=false] span:first-child,.drawer-language #language[aria-checked=true] span:last-child{color:white}</style><style>.drawer-language{justify-content:center}.drawer-language #language{margin-inline:auto;color:#244c3d}.drawer-head,.drawer-links a,.drawer-links a span{color:#244c3d}body.dark-mode .drawer-head,body.dark-mode .drawer-links a,body.dark-mode .drawer-links a span{color:#e4d8c6}body.dark-mode .drawer-language #language{color:#e4d8c6}</style><style>
-:root{--gold:#c49a54;--peach:#f3c8b2;--ink:#244c3d;--paper:#fffefb;--muted:#586b60;--line:#e4d8c6;--brand:#34634f}
-nav.top-nav{background:#244c3d;border:1px solid #c49a54} .welcome,.step{background:var(--paper)} .intro-grid .intro-item{background:linear-gradient(145deg,#fffefb,#f9e9df)} .intro-grid .intro-item b,.welcome-icon,.confirmation-icon{background:var(--peach);color:var(--ink)} .progress-item.active:after,.progress-item.done:after{background:var(--gold)} .drawer-links a:hover,.drawer-links a[aria-current]{background:#f3c8b2} .drawer-language #language::before{background:#244c3d} #tipToggle{background:#244c3d;border:1px solid #c49a54} #tipBubble{background:#f8e6db;color:#805522} #tipBubble .tip-head button{color:#805522} input:focus{border-color:#a47a39;box-shadow:none}
-html[data-theme=dark]{--ink:#f7efe2;--muted:#c8c9b9;--paper:#233d31;--line:#496052;--brand:#47765e;--gold:#dfb978;--peach:#f3c8b2}html[data-theme=dark] nav.top-nav{background:#1b3026;border-color:#927342}html[data-theme=dark] :is(.drawer-head,.drawer-links a,.drawer-links a span,.drawer-language #language){color:var(--ink)}html[data-theme=dark] .drawer-links a i{color:var(--gold)}html[data-theme=dark] .drawer-links a:hover,html[data-theme=dark] .drawer-links a[aria-current]{background:#385544}html[data-theme=dark] .drawer-language #language::before{background:#47765e}html[data-theme=dark] :is(.welcome-icon,.confirmation-icon,.carousel-toolbar button){background:#385544;color:var(--peach)}html[data-theme=dark] #tipBubble{background:#3a3328;color:#f3c8b2;border-color:#927342}html[data-theme=dark] #tipBubble .tip-head button{color:#f3c8b2}html[data-theme=dark] .review-card h3,html[data-theme=dark] .progress-item.active{color:var(--gold)}html[data-theme=dark] #photoGrid:empty::after{color:var(--gold);border-color:#927342}html[data-theme=dark] .grave-pin i{color:#c49a54}html[data-theme=dark] #graveMap{background:#30483a}html[data-theme=dark] .popup-box{color:var(--ink)}
-</style><style>
-html[lang=fr] body,html[lang=fr] :is(input,select,textarea,button,label){font-family:'Source Serif 4',Georgia,serif}html[lang=fr] :is(h1,h2,h3,.step-indicator,.intro-item strong,.drawer-head){font-family:Amiri,Georgia,serif;font-weight:700}html[lang=ar] body,html[dir=rtl] body,html[dir=rtl] :is(input,select,textarea,button,label,h1,h2,h3,.step-indicator,.intro-item strong){font-family:Cairo,sans-serif}.drawer-language #language span:first-child{font-family:'Source Serif 4',Georgia,serif}.drawer-language #language span:last-child{font-family:Cairo,sans-serif}
-nav.top-nav{border:0;border-bottom:2px solid var(--gold);margin-top:0}.welcome,.step{border:1px solid var(--line);border-top:3px solid var(--gold)}.intro-grid{gap:0;border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}#initialStage .intro-grid .intro-item{background:transparent;border:0;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px;box-shadow:none}.intro-grid .intro-item b{background:transparent;color:var(--ink)}.drawer-links{gap:0}.drawer-links a{border-bottom:1px solid var(--line)}.drawer-language #language{padding:0;border:1px solid var(--line);background:transparent}.drawer-language #language::before{top:0;bottom:0;left:0;width:50%;border-radius:0}.progress-item:after{height:2px}.progress-item b{border-radius:0}.review-card{border:0;border-bottom:1px solid var(--line);padding-inline:0}.map-card{padding:0}.gallery-add button{border-radius:7px}.confirmation-card{border-top:3px solid var(--gold)}#thankYou{backdrop-filter:none}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}html[data-theme=dark] #initialStage .intro-grid .intro-item{background:transparent}html[data-theme=dark] .intro-grid .intro-item b{background:transparent;color:#dfb978}html[data-theme=dark] .drawer-links a:hover,html[data-theme=dark] .drawer-links a[aria-current]{background:#385544;color:#f7efe2}html[data-theme=dark] .drawer-links a span{color:inherit}html[data-theme=dark] .drawer-head,html[data-theme=dark] .drawer-links a,html[data-theme=dark] .drawer-language #language{color:var(--ink)}
-</style><style>#siteDrawer{width:min(360px,90vw);padding:18px}.drawer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));direction:ltr;gap:4px}.drawer-links a{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;min-height:84px;padding:10px 4px;border:0;border-radius:7px;font-size:14px;line-height:1.35}.drawer-links a i{font-size:23px;width:auto}.drawer-links a span{color:inherit}html[dir=rtl] .drawer-links a span{direction:rtl}.drawer-language #language,.drawer-language #language::before{border-radius:6px}.progress-item b{border-radius:6px}#initialStage .intro-grid{gap:7px;border:0}#initialStage .intro-grid .intro-item{border:1px solid var(--line);border-radius:8px}.welcome,.step,.confirmation-card{border-radius:8px}html[data-theme=dark] .drawer-links a{color:var(--ink)} </style><style>.drawer-links{gap:3px}.drawer-links a{gap:6px;min-height:70px;padding:8px 3px;font-size:12px}.drawer-links a i{font-size:19.5px}.drawer-links a#home{grid-column:1 / -1}</style><style>nav.top-nav{top:8px;left:8px;right:8px;width:calc(100% - 16px);margin:0 auto 8px;max-width:900px}main{padding-top:84px}</style><style>body{margin:0}main.legal{display:block;max-width:900px;padding:84px 8px 32px;margin:auto}.legal-language[hidden]{display:none!important}.legal-card{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;overflow:hidden}.legal-card summary{padding:18px;cursor:pointer;list-style:none;position:relative;padding-inline-end:42px}.legal-card summary:after{content:'⌄';position:absolute;inset-inline-end:18px;top:20px}.legal-card[open] summary:after{content:'⌃'}.legal-card summary strong{display:block;font:700 22px Amiri,Georgia,serif}.legal-card summary small{color:var(--muted);font-size:14px}.legal-content{padding:0 18px 22px;line-height:1.75}.legal-content ol,.legal-content ul{padding-inline-start:24px}.legal-content li{margin-block:12px}.legal-content li div{white-space:pre-line}.legal-content .note{display:block!important;background:none;color:var(--ink);padding:0;margin:0;box-shadow:none}.legal-content form{display:grid;gap:12px}.legal-content form>div{display:grid;gap:10px}.legal-content input,.legal-content textarea,.legal-content select{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit}.legal-content textarea{min-height:120px}.legal-content button{padding:10px 15px}.legal-content .secondary{background:var(--paper);color:var(--ink);border:1px solid var(--line)}html[lang=ar] .legal-card summary strong{font-family:Cairo,sans-serif}html[data-theme=dark]{--paper:#233d31;--ink:#f7efe2;--muted:#c6d3c8;--line:#496354}html[data-theme=dark],html[data-theme=dark] body{background:#14271f;color:var(--ink)} </style><style>
-.legal-card summary{padding:13px 60px 13px 16px;min-height:70px;display:flex;flex-direction:column;justify-content:center;gap:2px}.legal-card summary::-webkit-details-marker{display:none}.legal-card summary:after{content:none!important}.legal-card summary strong{font-size:20px;line-height:1.2}.legal-card summary small{font-size:12px;line-height:1.4}.legal-chevron{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:1px solid #c49a54;border-radius:10px;background:#244c3d;color:#f3c8b2;transition:background .2s,color .2s}.legal-chevron svg{width:21px;height:21px;transition:transform .22s}.legal-card[open] .legal-chevron{background:#f3c8b2;color:#244c3d}.legal-card[open] .legal-chevron svg{transform:rotate(180deg)}.legal-card summary:hover .legal-chevron{border-color:#e1b96d}.legal-card summary:focus-visible{outline:2px solid #c49a54;outline-offset:-3px}html[data-theme=dark] .legal-chevron{background:#142c23;color:#dfb978}html[data-theme=dark] .legal-card[open] .legal-chevron{background:#c49a54;color:#142c23}.terms-card .legal-content{font-size:13px;line-height:1.45;padding:4px 16px 16px}.terms-card .legal-content ol,.terms-card .legal-content ul{padding-inline-start:19px;margin:0}.terms-card .legal-content li{font-size:inherit;line-height:inherit;margin-block:5px}.terms-card .legal-content li div{white-space:normal;margin-top:2px}.terms-card .legal-content strong{font-size:14px}.terms-card .legal-content ul li{margin-block:2px}html[lang=ar] .terms-card .legal-content{font-size:13px;line-height:1.65}html[lang=ar] .legal-card summary{padding-right:60px;padding-left:16px}
-</style><style>main.missions-page{display:block;max-width:900px;margin:auto;padding:84px 8px 32px}.missions-page [hidden]{display:none!important}.missions-page .hero,.missions-page .mission-card,.missions-page .contribution{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:18px;margin:0 0 10px;box-shadow:none}.missions-page .hero{text-align:center;border-top:3px solid var(--gold)}.missions-page h1{font-size:30px;margin:0 0 8px}.missions-page .hero-subtitle{font-weight:600;margin:2px 0;color:var(--ink)}.missions-page p{font-size:15px;line-height:1.55;margin:10px 0}.missions-page .hero img{display:block;width:100%;max-height:350px;object-fit:cover;border-radius:7px;margin:14px 0 0}.missions-grid{display:grid;grid-template-columns:1fr;gap:8px}.missions-page .mission-card{margin:0}.mission-title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:6px}.mission-title i{display:grid;place-items:center;flex:none;width:36px;height:36px;background:#244c3d;color:#f3c8b2;border:1px solid #c49a54;border-radius:7px;font-size:17px}.mission-body{font-size:14px;line-height:1.5;text-align:start}.missions-page .contribution{margin-top:10px;text-align:center}.missions-page h2{font-size:23px;margin:0}.missions-page .actions{margin-top:8px}.missions-page .actions a{display:inline-block;text-decoration:none;padding:10px 16px;border-radius:7px;background:#244c3d;color:#fff;font-weight:600}.missions-page .actions .btn2{background:#f3c8b2;color:#244c3d;border:1px solid #c49a54}html[lang=ar] .missions-page h1,html[lang=ar] .missions-page h2{font-family:Cairo,sans-serif}html[lang=ar] .mission-body{line-height:1.7}html[data-theme=dark] .mission-title i{background:#142c23;color:#dfb978}</style><style>#siteDrawer .drawer-head{direction:ltr;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;text-align:center}#siteDrawer .drawer-head .drawer-home{display:grid;place-items:center;width:40px;height:40px;border:1px solid #c49a54;border-radius:7px;background:#244c3d;color:#f3c8b2;text-decoration:none;font-size:18px}#siteDrawer .drawer-head .drawer-home:hover{background:#35634e}#siteDrawer .drawer-head .drawer-home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#siteDrawer .drawer-links{direction:ltr}</style><style>[hidden]{display:none!important}.events-page,.index-page{max-width:900px;margin:auto;padding:84px 8px 24px}.events-page .collapsible-card{background:var(--card-bg,#fff);padding:16px;border-radius:8px}.events-page h1,.events-page h2{text-align:center;margin:10px 0}.events-page p{line-height:1.55;margin:8px 0 14px}.event-card{border:1px solid #c49a5466;border-radius:8px;margin:10px 0;padding:12px}.event-card summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}.event-card summary::-webkit-details-marker{display:none}.event-card .title{flex:1}.event-card h3{margin:0;font-size:17px}.event-card .card-sub{font-size:13px}.event-date{display:flex;gap:4px;flex-wrap:wrap;font-size:11px;align-items:center}.event-btn{border:1px solid #c49a5466;padding:3px 6px;border-radius:5px}.event-chevron{background:#244c3d;color:#f3c8b2;border:1px solid #c49a54;border-radius:7px;padding:10px;transition:transform .2s}.event-card[open] .event-chevron{transform:rotate(180deg)}.event-card .card-content{padding:10px 0;font-size:14px}.event-card ul{padding-inline-start:20px}.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.support-grid>div{border:1px solid #c49a5466;border-radius:8px;padding:12px;text-align:center}.support-grid img{display:block;width:min(100%,180px);margin:10px auto}.welcome{min-height:calc(100dvh - 112px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:32px 22px;background:radial-gradient(ellipse at top,#416b53,#244c3d 65%,#142e25);color:#f5f5f5;border:1px solid #c49a54;border-radius:9px}.welcome-logo{width:min(250px,75%);height:auto}.welcome p{font-size:20px;max-width:530px;line-height:1.65}.ornament{color:#c49a54;font-size:36px}.welcome-enter{background:#f3c8b2;color:#244c3d;padding:13px 35px;border-radius:7px;font-weight:700;text-decoration:none}.welcome-secondary{color:#f3c8b2;text-decoration:underline}.welcome-enter i{margin-inline-start:12px}</style><style id="v29-modern">:root{--blue-dark:#244c3d;--nav-bg:#244c3d;--accent:#c49a54;--beige-cold:#f3c8b2;--blue-very-pale:#f5f5f5}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button,a,.tool-card,.card-header,.drawer-links a{transition:background-color .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}button:active,.drawer-links a:active,.tool-card:active{transform:scale(.97)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c49a54;outline-offset:3px}.drawer-links a:hover,.drawer-links a[aria-current=page]{background:rgba(196,154,84,.18);border-color:#c49a54}.drawer-links a:hover i{transform:translateY(-2px)}.drawer-links i{transition:transform .2s}input[type=checkbox],input[type=radio],input[type=range]{accent-color:#c49a54}.legal-card[open],.card-header[aria-expanded=true]{border-color:#c49a54}.popup[aria-hidden=false] .popup-content,.modal[aria-hidden=false] .modal-panel{animation:qReveal .25s ease-out}@keyframes qReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}</style><style>#siteDrawer{background:#f5f5f5!important;color:#244c3d!important;direction:ltr!important;overflow-y:auto!important;max-height:100dvh!important}#siteDrawer .drawer-links a,#siteDrawer .drawer-head button,#siteDrawer .drawer-language button{color:#244c3d!important}#siteDrawer .drawer-links a i{color:#987137!important}#siteDrawer .drawer-links a[aria-current=page]{background:#f3c8b2!important}html[data-theme=dark] #siteDrawer{background:#142c23!important;color:#f5f5f5!important}html[data-theme=dark] #siteDrawer .drawer-links a,html[data-theme=dark] #siteDrawer .drawer-head button,html[data-theme=dark] #siteDrawer .drawer-language button{color:#f5f5f5!important}html[data-theme=dark] #siteDrawer .drawer-links a i{color:#dfb978!important}html[data-theme=dark] #siteDrawer .drawer-links a[aria-current=page]{background:#365646!important}#siteDrawer .drawer-links{direction:ltr;grid-template-columns:repeat(2,minmax(0,1fr))}#siteDrawer .drawer-links a{min-height:64px!important}</style><style id="quboor-v33">#siteDrawer{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:min(320px,86vw)!important;height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;gap:0!important;padding:18px!important;overflow-y:auto!important;background:#f5f5f5!important;color:#244c3d!important;direction:ltr!important}#siteDrawer .drawer-head,#siteDrawer .drawer-links{flex-shrink:0}#siteDrawer .drawer-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;direction:ltr!important}#siteDrawer .drawer-links a{min-height:64px!important;color:#244c3d!important;background:transparent!important}#siteDrawer .drawer-links a i{color:#987137!important}#siteDrawer .drawer-links a[aria-current=page]{background:#e5ebe5!important}#siteDrawer .drawer-language{position:static!important;flex-shrink:0!important;margin-top:auto!important;padding:18px 0 max(12px,env(safe-area-inset-bottom))!important;display:flex!important;justify-content:center!important;border-top:0!important;background:transparent!important}#siteDrawer #language{background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;width:190px!important;min-height:40px!important}#siteDrawer #language::before,#siteDrawer #language::after{display:none!important}#siteDrawer #language span{background:transparent!important;color:inherit!important;opacity:.65;padding:8px!important;border-bottom:2px solid transparent}#siteDrawer #language[aria-checked=false] span:first-child,#siteDrawer #language[aria-checked=true] span:last-child{opacity:1;font-weight:700;border-bottom-color:#c49a54!important;color:inherit!important}html[data-theme=dark] #siteDrawer,html.dark #siteDrawer,body.dark-mode #siteDrawer{background:#f3c8b2!important;color:#244c3d!important}html[data-theme=dark] #siteDrawer .drawer-links a,html.dark #siteDrawer .drawer-links a,body.dark-mode #siteDrawer .drawer-links a,html[data-theme=dark] #siteDrawer .drawer-head button,html.dark #siteDrawer .drawer-head button{color:#244c3d!important}html[data-theme=dark] #siteDrawer .drawer-links a i,html.dark #siteDrawer .drawer-links a i{color:#244c3d!important}html[data-theme=dark] #siteDrawer .drawer-links a[aria-current=page],html.dark #siteDrawer .drawer-links a[aria-current=page]{background:#e7b59d!important}html[data-theme=dark] #siteDrawer #language,html.dark #siteDrawer #language{color:#244c3d!important}html[data-theme=dark] #themeToggle,html[data-theme=dark] #visitTheme,html.dark #themeToggle{background:#f3c8b2!important;color:#244c3d!important;border-radius:7px!important}.sj33-intro{font-size:14px;line-height:1.65;margin:0 0 16px}.sj33-intro p{margin:0 0 10px}.sj33-intro a{color:inherit;text-decoration:underline;text-decoration-color:#c49a54}</style>
-<style id="drawer-v34">html[data-theme=dark] #siteDrawer,html.dark #siteDrawer,body.dark-mode #siteDrawer{background:#244c3d!important;color:#f3c8b2!important}html[data-theme=dark] #siteDrawer .drawer-links a,html.dark #siteDrawer .drawer-links a,body.dark-mode #siteDrawer .drawer-links a{color:#f3c8b2!important}html[data-theme=dark] #siteDrawer .drawer-head,html.dark #siteDrawer .drawer-head,body.dark-mode #siteDrawer .drawer-head{color:#f3c8b2!important;background:transparent!important}html[data-theme=dark] #siteDrawer .drawer-head button,html.dark #siteDrawer .drawer-head button,body.dark-mode #siteDrawer .drawer-head button{color:#f3c8b2!important;background:transparent!important}html[data-theme=dark] #siteDrawer .drawer-head .drawer-home,html.dark #siteDrawer .drawer-head .drawer-home,body.dark-mode #siteDrawer .drawer-head .drawer-home{background:transparent!important;color:#f3c8b2!important;border-color:#e5a5ad!important}html[data-theme=dark] #siteDrawer i,html.dark #siteDrawer i,body.dark-mode #siteDrawer i{color:#e5a5ad!important}html[data-theme=dark] #siteDrawer .drawer-links a i,html.dark #siteDrawer .drawer-links a i,body.dark-mode #siteDrawer .drawer-links a i{color:#e5a5ad!important}html[data-theme=dark] #siteDrawer .drawer-links a[aria-current=page],html.dark #siteDrawer .drawer-links a[aria-current=page],body.dark-mode #siteDrawer .drawer-links a[aria-current=page]{background:#35634e!important;color:#f3c8b2!important}html[data-theme=dark] #siteDrawer #language,html.dark #siteDrawer #language,body.dark-mode #siteDrawer #language{color:#f3c8b2!important;background:transparent!important}html[data-theme=dark] #siteDrawer #language span,html.dark #siteDrawer #language span,body.dark-mode #siteDrawer #language span{color:#f3c8b2!important;background:transparent!important}</style>
-<style>html[data-theme=dark] #siteDrawer i,html.dark #siteDrawer i,body.dark-mode #siteDrawer i,#siteDrawer .drawer-links a i,#siteDrawer .drawer-head i{color:#c49a54!important}html[data-theme=dark] #siteDrawer .drawer-links a i,html.dark #siteDrawer .drawer-links a i,body.dark-mode #siteDrawer .drawer-links a i{color:#c49a54!important}</style><style id="q37-brand">#siteDrawer .drawer-head{display:flex!important;direction:ltr!important;justify-content:space-between!important;align-items:center!important}#siteDrawer .drawer-head .drawer-home,#siteDrawer .drawer-head #drawerClose{background:transparent!important;border:0!important;outline:0;box-shadow:none!important;color:#c49a54!important;width:44px!important;height:44px!important;padding:0!important;display:grid!important;place-items:center!important;position:static!important;margin:0!important}#siteDrawer .drawer-head i{color:#c49a54!important;background:transparent!important;border:0!important}#siteDrawer .drawer-head .drawer-home span{display:none!important}#siteDrawer .drawer-head a:focus-visible,#siteDrawer .drawer-head button:focus-visible{outline:2px solid currentColor!important}nav.top-nav img.logo{object-fit:contain!important;width:auto!important;max-width:65%!important;height:56px!important;filter:none!important;background:#f5f5f5;border-radius:4px;padding:2px;box-sizing:border-box}#visitNav{display:flex;align-items:center;justify-content:space-between}#visitBrand{height:56px;width:auto;max-width:60%;object-fit:contain;background:#f5f5f5;border-radius:4px;padding:2px;box-sizing:border-box}</style><style id="q48-events">
-.events-page .collapsible-card{background:#f5f5f5!important;color:#244c3d!important}.events-page h1{color:#244c3d!important}.events-page .event-card{padding:0!important;margin:12px 0!important;border:1px solid #c49a5466!important;border-radius:9px!important;overflow:hidden;background:#fff!important}.events-page .event-open{width:100%;display:grid;grid-template-columns:86px minmax(0,1fr) 28px;gap:12px;align-items:center;text-align:start;padding:10px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}.event-open .title{grid-column:2;grid-row:1}.event-open .title h3{margin:0 0 5px;font-size:17px;color:inherit!important}.event-open .title i{color:#c49a54}.event-open .card-sub{font-size:13px;color:inherit!important}.event-open .event-date{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:inherit!important}.event-open .event-btn{background:transparent!important;color:inherit!important;border:1px solid #c49a5477;border-radius:5px;padding:3px 6px}.event-thumb{grid-column:1;grid-row:1 / 3;width:86px;height:86px;object-fit:cover;border-radius:6px;overflow:hidden;display:block}.event-art svg{width:100%;height:100%;object-fit:cover}.event-info{grid-column:3;grid-row:1 / 3;color:#c49a54!important;font-size:21px;background:transparent!important}.event-source[hidden]{display:none!important}.event-dialog{width:min(720px,calc(100% - 24px));height:min(680px,88dvh);max-height:88dvh;margin:auto;padding:0;border:1px solid #c49a54;border-radius:10px;background:#f5f5f5;color:#244c3d;overflow:hidden}.event-dialog[open]{display:flex;flex-direction:column}.event-dialog::backdrop{background:#0009}.event-dialog header{display:flex;align-items:center;justify-content:space-between;padding:15px;gap:10px}.event-dialog h3{margin:0;color:inherit!important}.event-dialog header button{border:0;background:transparent;color:inherit;font-size:26px;cursor:pointer}.event-dialog .event-thumb{width:100%;height:clamp(100px,22vh,175px);border-radius:0;flex-shrink:0}.event-dialog .event-art svg{width:100%;height:100%}.event-tabs{display:flex;gap:4px;padding:8px;flex-shrink:0}.event-tabs button{flex:1;background:transparent;border:1px solid #c49a54;color:inherit;border-radius:5px;padding:9px 3px;cursor:pointer;font:inherit;font-size:13px}.event-tabs button[aria-pressed=true]{background:#c49a54;color:#183a2d}.event-detail{padding:16px;overflow:auto;flex:1;min-height:0;line-height:1.7}.event-detail p{margin-top:0}.event-detail li{margin-bottom:8px}html[data-theme=dark] .events-page :is(.collapsible-card,.event-card),html[data-theme=dark] .event-dialog{background:#244c3d!important;color:#f5f5f5!important}html[data-theme=dark] .events-page :is(h1,h3,p,.card-sub,.date-text,.event-btn){color:#f5f5f5!important}@media(max-width:400px){.events-page .event-open{grid-template-columns:65px minmax(0,1fr) 22px;gap:7px}.event-open .event-thumb{width:65px;height:76px}}
-</style><style id="q70-transition">@view-transition{navigation:auto}::view-transition-old(root){animation: q76Out 65ms linear both}::view-transition-new(root){animation:q76In 65ms linear both;mix-blend-mode:normal}@keyframes q76Out{from{opacity:1}to{opacity:.94}}@keyframes q76In{from{opacity:.94}to{opacity:1}}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-old(root),::view-transition-new(root){animation:none!important}}</style></head><body><nav class="top-nav"><button aria-controls="siteDrawer" aria-expanded="false" aria-label="Menu" id="menuToggle" type="button"><i class="fa-solid fa-bars"></i></button><img alt="Logo Quboor" class="logo" data-ar-alt="شعار قبور" data-ar-src="logo3d.png" data-fr-alt="Logo Quboor" data-fr-src="logo3d.png" src="logo3d.png"/><button aria-label="Mode sombre" aria-pressed="false" id="themeToggle" type="button"><i class="fa-solid fa-moon"></i></button></nav><div hidden="" id="drawerOverlay"></div><aside aria-hidden="true" id="siteDrawer" inert=""><div class="drawer-head"><button aria-label="Fermer / إغلاق" id="drawerClose" type="button"><i class="fa-solid fa-xmark"></i></button></div><div class="drawer-links"><a data-ar-href="search.html?lang=ar" data-fr-href="search.html" href="search.html" id="searchLink"><i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i><span data-ar="البحث" data-fr="Recherche">Recherche</span></a><a data-ar-href="new.html?lang=ar" data-fr-href="new.html" href="new.html" id="currentPage"><i aria-hidden="true" class="fa-solid fa-user-plus"></i><span data-ar="إضافة" data-fr="Ajouter">Ajouter</span></a><a data-ar-href="mission.html?lang=ar" data-fr-href="mission.html" href="mission.html" id="missionLink"><i aria-hidden="true" class="fa-solid fa-list-check"></i><span data-ar="المهام" data-fr="Missions">Missions</span></a><a data-ar-href="projets.html?lang=ar" data-fr-href="projets.html" href="projets.html" id="projectsLink"><i aria-hidden="true" class="fa-solid fa-hand-holding-heart"></i><span data-ar="المشاريع والتبرعات" data-fr="Projets &amp; Dons">Projets &amp; Dons</span></a><a aria-current="page" data-ar-href="events.html?lang=ar" data-fr-href="events.html" href="events.html" id="eventsLink"><i aria-hidden="true" class="fa-solid fa-calendar-days"></i><span data-ar="الفعاليات" data-fr="Événements">Événements</span></a><a data-ar-href="joinus.html?lang=ar" data-fr-href="joinus.html" href="joinus.html" id="joinLink"><i aria-hidden="true" class="fa-solid fa-users"></i><span data-ar="انضم إلينا" data-fr="Rejoins-nous">Rejoins-nous</span></a><a data-ar-href="tools.html?lang=ar" data-fr-href="tools.html" href="tools.html" id="toolsLink"><i aria-hidden="true" class="fa-solid fa-screwdriver-wrench"></i><span data-ar="الأدوات" data-fr="Outils">Outils</span></a><a data-ar-href="virtual.html?lang=ar" data-fr-href="virtual.html" href="virtual.html" id="visitLink"><i aria-hidden="true" class="fa-solid fa-vr-cardboard"></i><span data-ar="زيارة افتراضية" data-fr="Visite virtuelle">Visite virtuelle</span></a><a data-ar-href="contact.html?lang=ar" data-fr-href="contact.html" href="contact.html" id="contactLink"><i aria-hidden="true" class="fa-solid fa-envelope"></i><span data-ar="اتصل بنا" data-fr="Contact">Contact</span></a><a data-ar-href="tec.html?lang=ar" data-fr-href="tec.html" href="tec.html" id="termsLink"><i aria-hidden="true" class="fa-solid fa-file-contract"></i><span data-ar="الشروط والأحكام" data-fr="T&amp;C">T&amp;C</span></a></div><div class="drawer-language"><button aria-checked="false" aria-label="Français / العربية" id="language" role="switch" type="button"><span>Français</span><span lang="ar">العربية</span></button></div></aside><main class="events-page"><section data-language="fr" dir="ltr">
-<article class="collapsible-card">
-<h1>Nos événements</h1>
-<p>
+<html data-theme="light" dir="ltr" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><title>Nos événements - Quboor</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@400;500;600;700&amp;family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><style>:root{color-scheme:light;--green:#244c3d;--deep:#142c23;--gold:#e5c986;--gold-line:#e4d7b6;--gold-ink:#785c27;--bg:#fcfcfc;--paper:#fff;--ink:#203b30;--muted:#58695f;--line:#e6e9e6;--soft:#f7f9f7;--shadow:0 12px 40px #142c2310;--header:#244c3d;--radius:14px}
+html[data-theme=dark]{color-scheme:dark;--bg:#142c23;--paper:#1d382d;--ink:#f7f7f3;--muted:#b9c9bf;--line:#3a5548;--soft:#253f33;--gold-line:#665d40;--gold-ink:#e5c986;--shadow:none;--header:#1d382d}
+*{box-sizing:border-box}html{scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'Inter',Arial,sans-serif;-webkit-font-smoothing:antialiased}html[lang=ar] body{font-family:Cairo,Arial,sans-serif;line-height:1.9}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.3}h1,h2{font-family:'Source Serif 4',Georgia,serif}html[lang=ar] :is(h1,h2){font-family:Cairo,Arial,sans-serif}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid #b68b3c;outline-offset:3px}button{touch-action:manipulation}img{display:block;max-width:100%}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.top-nav{position:sticky;top:8px;z-index:20;direction:ltr;max-width:1000px;width:calc(100% - 24px);height:64px;margin:8px auto 0;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:5px 10px;background:var(--header);color:var(--gold);border-radius:9px;box-shadow:0 4px 12px #142c2312}.top-nav button,.icon-button{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;color:inherit;border-radius:8px}.top-nav button:hover,.icon-button:hover{background:#ffffff12}.brand{justify-self:center;display:grid;place-items:center;text-decoration:none}.logo{height:44px;width:auto;object-fit:contain}.brand-text{font:600 25px Georgia,serif;letter-spacing:.02em;color:var(--gold)}
+#drawerOverlay{position:fixed;inset:0;background:#101d17a0;z-index:40}#siteDrawer{position:fixed;inset:0 auto 0 0;width:min(340px,91vw);padding:18px;background:var(--green);color:#fff;z-index:41;overflow:auto;visibility:hidden;transform:translateX(-100%);transition:transform .18s ease,visibility .18s;direction:ltr}#siteDrawer.open{visibility:visible;transform:none}.drawer-head{display:flex;justify-content:flex-end;color:var(--gold)}.drawer-group{margin:12px 0 20px}.group-title{font:600 11px/1.5 Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}html[lang=ar] .group-title{font-family:Cairo,Arial,sans-serif;text-align:right}.group-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.drawer-links a{min-height:75px;border:1px solid #ffffff20;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 4px;text-decoration:none;font-size:12px}.drawer-links a svg{color:var(--gold)}.drawer-links a:hover,.drawer-links a[aria-current=page]{background:#ffffff12;border-color:var(--gold)}.drawer-language{display:flex;justify-content:center;margin-top:12px}#language{display:flex;border:1px solid #ffffff35;background:#ffffff0b;padding:4px;border-radius:9px;gap:4px;color:#fff}#language span{padding:7px 15px;border-radius:6px}#language[aria-checked=false] span:first-child,#language[aria-checked=true] span:last-child{background:var(--gold);color:var(--deep)}
+main{max-width:1000px;margin:0 auto;padding:24px 12px 28px}.hero{position:relative;display:grid;isolation:isolate;border-radius:var(--radius);overflow:hidden;background:var(--deep);color:#fff;min-height:235px;box-shadow:var(--shadow)}.hero-media{position:absolute;inset:0;z-index:-2;background:#526d5d}.hero-media img{width:100%;height:100%;object-fit:cover}.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#142c23f0 0%,#142c23a8 62%,#142c2345 100%);pointer-events:none}html[dir=rtl] .hero:after{background:linear-gradient(270deg,#142c23f0 0%,#142c23a8 62%,#142c2345 100%)}.hero-content{padding:30px 28px 34px;align-self:center;max-width:660px}.eyebrow{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}.eyebrow:before{content:'';width:22px;height:1px;background:currentColor}html[lang=ar] .eyebrow{letter-spacing:0}.hero h1{font-size:clamp(29px,4vw,43px);font-weight:600;letter-spacing:-.025em;margin-bottom:12px}.hero p{font-size:14px;line-height:1.75;color:#f5f6f3;max-width:580px}.hero .slogan{margin-top:11px;color:var(--gold);font-family:'Source Serif 4',Georgia,serif;font-style:italic}html[lang=ar] .hero .slogan{font-family:Cairo,Arial,sans-serif;font-style:normal}.hero-controls{position:absolute;inset:auto 12px 12px auto;display:flex;align-items:center;gap:4px;direction:ltr;background:#142c23d9;border:1px solid #ffffff30;color:#fff;border-radius:20px;padding:2px 6px;font-size:11px}.hero-controls button{border:0;background:transparent;color:#fff;width:32px;height:32px;display:grid;place-items:center}.hero-controls .icon{width:16px;height:16px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 2px 12px}.section-head h2{font-size:23px;font-weight:600;letter-spacing:-.015em}.section-count{font-size:12px;color:var(--muted);white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.q-card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 7px #142c2305;transition:border-color .15s,box-shadow .15s}.q-card:hover{border-color:var(--gold-line);box-shadow:var(--shadow)}.card-trigger{display:grid;grid-template-columns:112px minmax(0,1fr) 22px;gap:13px;width:100%;height:100%;min-height:144px;align-items:center;text-align:start;padding:11px;border:0;background:none;color:var(--ink)}.card-trigger:focus-visible{outline-offset:-3px;border-radius:var(--radius)}.card-image{align-self:stretch;min-height:108px;position:relative;border-radius:9px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--gold-ink)}.card-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.card-image .fallback{font-family:Georgia,serif;font-size:26px;opacity:.65}.card-copy{min-width:0;padding:4px 0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.card-kicker{font-size:10px;font-weight:600;color:var(--gold-ink);letter-spacing:.06em;text-transform:uppercase}.card-copy h3{font-size:17px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}.card-summary{font-size:12.5px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card-chevron{color:var(--gold-ink);width:20px;height:20px;align-self:center}html[dir=rtl] .card-chevron{transform:rotate(180deg)}.card-meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11px;line-height:1.5;color:var(--muted);align-items:center}.card-meta span+span:before{content:'·';margin-inline-end:7px;color:var(--gold-ink)}.card-budget{font-size:13px;font-weight:650;color:var(--gold-ink);line-height:1.4;margin-top:3px}.card-budget small{display:block;font-size:10px;color:var(--muted);font-weight:500}.events .card-trigger{min-height:150px}.projects .card-trigger{min-height:164px}.mission .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.mission .card-trigger{grid-template-columns:minmax(0,1fr) 20px;gap:9px 10px;align-content:start}.mission .card-image{grid-column:1/-1;min-height:126px}.mission .card-copy{align-self:start}.mission .card-chevron{grid-column:2;grid-row:2}.contribution{margin-top:22px;padding:19px 22px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);display:flex;align-items:center;gap:20px;justify-content:space-between}.contribution-copy{flex:1;min-width:0}.contribution h2{font-size:21px;margin-bottom:7px}.contribution p{font-size:13px;color:var(--muted)}.primary-action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 16px;border:1px solid transparent;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-size:13px;font-weight:600;text-align:center;line-height:1.45}.primary-action:hover{background:#34634f}html[data-theme=dark] .primary-action{background:var(--gold);color:var(--deep)}.attribution-text{font-size:11px}.attribution-text a{text-underline-offset:2px}.dialog{padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);width:min(720px,calc(100% - 24px));height:min(740px,calc(100dvh - 32px));max-width:none;max-height:none;overflow:hidden;box-shadow:0 24px 80px #0e20195c;margin:auto}.dialog[open]{display:flex;flex-direction:column}.dialog::backdrop{background:#11271dc0}.dialog-hero{position:relative;flex:0 0 auto;min-height:150px;height:clamp(150px,24dvh,200px);background:#355443;display:flex;align-items:flex-end;isolation:isolate;color:#fff;padding:18px 22px}.dialog-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.dialog-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#142c23ed,#142c2330);z-index:-1}.dialog-heading{max-width:90%}.dialog-heading .eyebrow{margin-bottom:5px;font-size:10px}.dialog-heading h2{font-size:clamp(23px,4vw,31px);font-weight:600;line-height:1.25}.dialog-close{position:absolute;inset:10px 10px auto auto;display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff60;border-radius:50%;background:#142c23dd;color:#fff}.dialog-close .icon{width:19px;height:19px}.dialog-meta{padding:11px 22px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dialog-meta strong{font-size:13px;color:var(--gold-ink)}.tabs{display:flex;flex-shrink:0;overflow:auto;scrollbar-width:thin;padding:0 14px;border-bottom:1px solid var(--line);background:var(--paper);gap:4px}.tabs button{flex:1 0 auto;border:0;border-bottom:2px solid transparent;background:none;padding:13px 10px 11px;color:var(--muted);font-size:13px;font-weight:550;min-height:48px;white-space:nowrap}.tabs button[aria-selected=true]{border-bottom-color:#b99048;color:var(--ink);font-weight:650}.dialog-content{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px;line-height:1.75;scrollbar-width:thin;overflow-wrap:anywhere}.dialog-content h3,.dialog-content h4{font-family:inherit;font-size:16px;margin:17px 0 8px}.dialog-content h4:first-child{margin-top:0}.dialog-content p{margin:0 0 13px;font-size:14px}.dialog-content ul,.dialog-content ol{padding-inline-start:24px;margin:8px 0 17px}.dialog-content li{padding-inline-start:3px;margin:6px 0;font-size:14px}.dialog-content ul,.dialog-content ol{list-style-type:"- "}
+.dialog-content li::marker{content:"- ";color:var(--gold-ink)}.dialog-content a{color:var(--gold-ink)}.dialog-foot{flex-shrink:0;padding:12px 22px;background:var(--paper);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end}.dialog-foot .primary-action{min-width:180px}.photo-credit{font-size:10px;color:var(--muted);margin:6px 0 0}.photo-credit a{text-underline-offset:2px}
+@media(max-width:680px){main{padding-top:16px}.hero{min-height:205px}.hero-content{padding:24px 19px 29px}.hero p{font-size:13px}.hero h1{font-size:30px}.section-head{margin-top:22px}.section-head h2{font-size:21px}.cards,.mission .cards{grid-template-columns:1fr;gap:9px}.card-trigger,.mission .card-trigger{grid-template-columns:94px minmax(0,1fr) 18px;gap:11px;padding:9px;min-height:116px;align-items:center;align-content:stretch}.mission .card-image{grid-column:auto;min-height:96px}.mission .card-copy{align-self:center}.mission .card-chevron{grid-column:auto;grid-row:auto}.card-image{min-height:94px}.card-copy h3{font-size:16px}.card-summary{font-size:12px}.events .card-trigger{min-height:126px}.projects .card-trigger{min-height:134px}.contribution{align-items:stretch;flex-direction:column;gap:12px;padding:17px}.dialog{width:calc(100% - 12px);height:calc(100dvh - 20px);border-radius:12px}.dialog-hero{height:clamp(125px,22dvh,175px);min-height:125px;padding:16px}.dialog-content{padding:16px}.dialog-meta{padding:9px 16px}.tabs{padding-inline:6px;gap:0}.tabs button{font-size:12px;padding-inline:9px}.dialog-foot{padding:10px 16px}.dialog-foot .primary-action{width:100%}.hero-controls{bottom:8px;right:8px}.hero:has(.hero-controls) .hero-content{padding-bottom:46px}}
+@media(max-width:350px){.card-trigger,.mission .card-trigger{grid-template-columns:72px minmax(0,1fr) 16px;gap:8px}.card-copy h3{font-size:14px}.hero-content{padding-inline:14px}.section-head h2{font-size:19px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}body:has(.dialog[open]),body.drawer-open{overflow:hidden}
+
+/* Shared navigation — tec.html reference */
+.top-nav{position:fixed;inset:8px 8px auto;width:calc(100% - 16px);max-width:900px;height:68px;min-height:68px;margin:0 auto;padding:0;display:flex;align-items:center;justify-content:center;direction:ltr;border:0;border-radius:7px;background:linear-gradient(135deg,#3b654e 0%,#244c3d 55%,#142e25 100%);box-shadow:0 2px 0 #c49a54,0 5px 16px #0002;z-index:2100;animation:none}
+html[data-theme=dark] .top-nav{background:linear-gradient(135deg,#2c503d 0%,#1a352a 55%,#11291f 100%);box-shadow:0 2px 0 #dfb978,0 5px 16px #0003}
+.top-nav .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;max-width:calc(100% - 112px);height:56px;display:grid;place-items:center}
+.top-nav .logo{height:56px;width:auto;max-height:56px;max-width:100%;object-fit:contain;background:transparent;padding:0;margin:0;filter:none}
+.top-nav :is(#menuToggle,#themeToggle){position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;margin:0;padding:0;background:transparent;border:0;box-shadow:none;color:#c49a54;z-index:2;border-radius:7px}
+.top-nav #menuToggle{left:12px;right:auto}.top-nav #themeToggle{right:12px;left:auto}.top-nav button .icon{width:22px;height:22px;stroke-width:1.75}.top-nav button:hover{background:#ffffff0b}
+html[data-theme=dark] .top-nav :is(#menuToggle,#themeToggle){color:#f5f5f5}
+#drawerOverlay{position:fixed;inset:0;z-index:2147483646;background:rgba(11,33,27,.28);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#siteDrawer{--drawer:#f5f5f5;--drawer-ink:#244c3d;--drawer-muted:#586b60;--drawer-line:#e4d8c6;--drawer-hover:#e5ebe5;--drawer-gold:#987137;--drawer-font:'Source Serif 4',Georgia,serif;position:fixed;inset:0 auto 0 0;width:min(272px,70.4vw);height:100dvh;max-height:100dvh;box-sizing:border-box;padding:12px 10px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:0;overflow-y:auto;overscroll-behavior:contain;background:var(--drawer);color:var(--drawer-ink);direction:ltr;z-index:2147483647;isolation:isolate;transform:translateX(-105%);transition:transform .24s ease,visibility .24s;visibility:hidden;font:12px/1.2 var(--drawer-font);letter-spacing:normal;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+#siteDrawer.open{transform:translateX(0);visibility:visible}html[lang=ar] #siteDrawer{--drawer-font:Cairo,Arial,sans-serif}
+html[data-theme=dark] #siteDrawer{--drawer:#244c3d;--drawer-ink:#fffefb;--drawer-muted:#d0d9ce;--drawer-line:#4e6a58;--drawer-hover:#35634e;--drawer-gold:#edce9b}
+#siteDrawer .drawer-head{display:flex;justify-content:flex-end;align-items:center;height:44px;min-height:44px;padding:0;margin:0 0 7px;flex-shrink:0;color:var(--drawer-ink)}
+#siteDrawer #drawerClose{width:44px;height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--drawer-ink);box-shadow:none}#drawerClose .icon{width:24px;height:24px}
+#siteDrawer .drawer-links{display:grid;grid-template-columns:1fr;gap:7px;margin:0;padding:0;flex:0 0 auto;direction:ltr}
+#siteDrawer .drawer-group{margin:0;padding:0;min-width:0}
+#siteDrawer .group-title{font:600 11px/1.35 var(--drawer-font);letter-spacing:0;text-transform:uppercase;margin:12px 0;padding:0 2px 3px;text-align:left;color:var(--drawer-muted);border-bottom:1px solid var(--drawer-line)}
+html[lang=ar] #siteDrawer .group-title{font-size:12px;text-align:right}
+#siteDrawer .group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin:0;padding:0}
+#siteDrawer .group-grid a{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;height:auto;min-width:0;margin:0;padding:4px 2px;gap:3px;border:0;border-radius:7px;background:transparent;color:var(--drawer-ink);font:400 12px/1.2 var(--drawer-font);letter-spacing:normal;text-align:center;text-decoration:none;overflow-wrap:anywhere;box-shadow:none}
+#siteDrawer .group-grid a span{font:inherit;letter-spacing:normal;margin:0;padding:0}html[lang=ar] #siteDrawer .group-grid a span{direction:rtl}
+#siteDrawer .group-grid a svg{color:var(--drawer-gold);width:19px;height:19px;flex-shrink:0;margin:0}
+#siteDrawer .group-grid a:is(:hover,:focus-visible,[aria-current=page]){background:var(--drawer-hover)}
+#siteDrawer .drawer-language{display:flex;justify-content:center;flex-shrink:0;margin-top:auto;padding:10px 0 max(12px,env(safe-area-inset-bottom));border:0;background:transparent}
+#siteDrawer #language{display:grid;grid-template-columns:1fr 1fr;direction:ltr;width:min(160px,100%);min-height:44px;margin:0;padding:0;gap:0;border:0;border-radius:0;background:transparent;color:var(--drawer-ink);box-shadow:none}
+#siteDrawer #language span{display:grid;place-items:center;padding:5px 2px;border-radius:0;border-bottom:2px solid transparent;background:transparent;color:inherit;opacity:.65;font-size:13px;line-height:1.2}
+#siteDrawer #language span:first-child{font-family:'Source Serif 4',Georgia,serif}#siteDrawer #language span:last-child{font-family:Cairo,Arial,sans-serif}
+#siteDrawer #language[aria-checked=false] span:first-child,#siteDrawer #language[aria-checked=true] span:last-child{background:transparent;color:inherit;opacity:1;font-weight:700;border-bottom-color:#c49a54}
+main{max-width:900px;margin:0 auto;padding:84px 8px 28px}.hero{border-top:3px solid #c49a54}html[data-theme=dark] .hero{border-top-color:#dfb978}
+@media(prefers-reduced-motion:reduce){#siteDrawer{transition:none}}
+
+.photo-attribution{margin:4px 2px 0;text-align:end;color:var(--muted);font-size:11px;line-height:1.55}.photo-attribution summary{display:inline-block;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.photo-attribution summary::-webkit-details-marker{display:none}.photo-attribution summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.photo-attribution[open] .attribution-text{display:block;margin:5px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:7px;text-align:start}.attribution-text a{color:inherit;text-decoration:underline}.dialog .photo-attribution{flex-shrink:0;margin:3px 16px 5px}.dialog .photo-attribution[hidden]{display:none}.dialog-content .programme-step strong{font-weight:600;display:block;margin-bottom:3px}.dialog-content .programme-step{margin-bottom:15px}.dialog-content .programme-step:last-child{margin-bottom:0}
+</style></head><body><svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-menu" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></symbol><symbol id="i-close" viewbox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol><symbol id="i-moon" viewbox="0 0 24 24"><path d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z"></path></symbol><symbol id="i-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></symbol><symbol id="i-search" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></symbol><symbol id="i-visit" viewbox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15"></path></symbol><symbol id="i-add" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3M19 8v6m-3-3h6"></path></symbol><symbol id="i-tools" viewbox="0 0 24 24"><path d="M14 7a5 5 0 0 0-6-5l3 3-4 4-3-3a5 5 0 0 0 5 6l9 9 3-3-9-9M4 20l5-5"></path></symbol><symbol id="i-missions" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></symbol><symbol id="i-dons" viewbox="0 0 24 24"><path d="M12 11 6 5a3 3 0 0 1 6-1 3 3 0 0 1 6 1ZM3 15h4l4 2h3a2 2 0 0 0 0-4h-3l-2-1H3v8h10l8-5a2 2 0 0 0-2-3l-3 2"></path></symbol><symbol id="i-events" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m4 0h2m-8 3h2"></path></symbol><symbol id="i-join" viewbox="0 0 24 24"><circle cx="9" cy="7" r="3"></circle><path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v3"></path></symbol><symbol id="i-contact" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 7 9-7"></path></symbol><symbol id="i-terms" viewbox="0 0 24 24"><path d="M6 3h8l5 5v13H6ZM14 3v6h5M9 13h7m-7 4h7"></path></symbol><symbol id="i-arrow" viewbox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"></path></symbol>
+</defs></svg><nav aria-label="Quboor" class="top-nav"><button aria-controls="siteDrawer" aria-expanded="false" aria-label="Menu" id="menuToggle" type="button"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><a aria-label="Accueil Quboor" class="brand" href="index.html" id="brand"><img alt="Quboor" class="logo" src="logo3d.png"/><span class="brand-text" hidden="">Quboor®</span></a><button aria-label="Mode sombre" aria-pressed="false" id="themeToggle" type="button"></button></nav><div hidden="" id="drawerOverlay"></div><aside aria-hidden="true" aria-labelledby="drawerTitle" aria-modal="true" id="siteDrawer" inert="" role="dialog">
+<div class="drawer-head"><strong class="sr-only" id="drawerTitle">Menu</strong><button aria-label="Fermer le menu" class="icon-button" id="drawerClose" type="button"><svg aria-hidden="true" class="icon"><use href="#i-close"></use></svg></button></div>
+<nav aria-label="Rubriques" class="drawer-links" id="drawerNav">
+<section class="drawer-group"><h2 class="group-title" data-ar="استكشف" data-fr="Explorer">Explorer</h2><div class="group-grid">
+<a data-ar-href="search.html?lang=ar" data-fr-href="search.html" href="search.html" id="searchLink"><svg aria-hidden="true" class="icon"><use href="#i-search"></use></svg><span data-ar="البحث" data-fr="Recherche">Recherche</span></a>
+<a data-ar-href="new.html?lang=ar" data-fr-href="new.html" href="new.html" id="currentPage"><svg aria-hidden="true" class="icon"><use href="#i-add"></use></svg><span data-ar="إضافة" data-fr="Ajouter">Ajouter</span></a>
+<a data-ar-href="virtual.html?lang=ar" data-fr-href="virtual.html" href="virtual.html" id="visitLink"><svg aria-hidden="true" class="icon"><use href="#i-visit"></use></svg><span data-ar="زيارة افتراضية" data-fr="Visite virtuelle">Visite virtuelle</span></a>
+<a data-ar-href="tools.html?lang=ar" data-fr-href="tools.html" href="tools.html" id="toolsLink"><svg aria-hidden="true" class="icon"><use href="#i-tools"></use></svg><span data-ar="الأدوات" data-fr="Outils">Outils</span></a>
+</div></section>
+<section class="drawer-group"><h2 class="group-title" data-ar="اكتشف وشارك" data-fr="Découvrir et participer">Découvrir et participer</h2><div class="group-grid">
+<a data-ar-href="mission.html?lang=ar" data-fr-href="mission.html" href="mission.html" id="missionLink"><svg aria-hidden="true" class="icon"><use href="#i-missions"></use></svg><span data-ar="مهامنا" data-fr="Nos missions">Nos missions</span></a>
+<a data-ar-href="projets.html?lang=ar" data-fr-href="projets.html" href="projets.html" id="projectsLink"><svg aria-hidden="true" class="icon"><use href="#i-dons"></use></svg><span data-ar="المشاريع والتبرعات" data-fr="Projets &amp; Dons">Projets &amp; Dons</span></a>
+<a aria-current="page" data-ar-href="events.html?lang=ar" data-fr-href="events.html" href="events.html" id="eventsLink"><svg aria-hidden="true" class="icon"><use href="#i-events"></use></svg><span data-ar="الفعاليات" data-fr="Événements">Événements</span></a>
+<a data-ar-href="joinus.html?lang=ar" data-fr-href="joinus.html" href="joinus.html" id="joinLink"><svg aria-hidden="true" class="icon"><use href="#i-join"></use></svg><span data-ar="انضم إلينا" data-fr="Rejoins-nous">Rejoins-nous</span></a>
+</div></section>
+<section class="drawer-group"><h2 class="group-title" data-ar="معلومات" data-fr="Informations">Informations</h2><div class="group-grid">
+<a data-ar-href="tec.html?lang=ar" data-fr-href="tec.html" href="tec.html" id="termsLink"><svg aria-hidden="true" class="icon"><use href="#i-terms"></use></svg><span data-ar="الشروط والأحكام" data-fr="Termes &amp; Conditions">Termes &amp; Conditions</span></a>
+<a data-ar-href="contact.html?lang=ar" data-fr-href="contact.html" href="contact.html" id="contactLink"><svg aria-hidden="true" class="icon"><use href="#i-contact"></use></svg><span data-ar="اتصل بنا" data-fr="Contact">Contact</span></a>
+</div></section>
+</nav>
+<div class="drawer-language"><button aria-checked="false" aria-label="Changer de langue / تغيير اللغة" id="language" role="switch" type="button"><span lang="fr">Français</span><span lang="ar">العربية</span></button></div>
+</aside><main class="events"><section data-language="fr" dir="ltr"><header class="hero"><div class="hero-media"><img alt="" class="" decoding="async" src="https://www.quboor.org/img/pictures/img1.jpeg"/></div><div class="hero-content"><div class="eyebrow">Agir ensemble</div><h1>Nos événements</h1><p>
 Nos journées solidaires mobilisent bénévoles et partenaires autour d’actions concrètes : 
 nettoyage, distribution alimentaire et sensibilisation sociale.
-</p>
-<div>
-</div>
-<!-- Project 1 -->
-<article class="event-card"><button aria-haspopup="dialog" class="event-open" type="button"><img alt="" class="event-thumb" src="https://www.quboor.org/img/pictures/img1.jpeg"/>
-<div class="title">
-<h3><i aria-hidden="true" class="fa-solid fa-broom"></i> Préservation des lieux</h3>
-<div class="card-sub">Journée Action Nettoyage</div>
-</div>
-<div class="event-date">
-<div class="calendar-icon">📅</div>
-<div class="date-text">à venir</div>
-<span class="event-btn">Gratuit</span>
-<span class="event-btn">Disponible</span>
-</div>
-<i aria-hidden="true" class="fa-solid fa-circle-info event-info"></i></button><div class="event-source" hidden="" id="fr-proj1Content">
-<div class="content-inner">
+</p></div></header><div class="section-head"><h2>Les prochaines actions</h2><span class="section-count">4 activités</span></div><div class="cards"><article class="q-card"><button aria-haspopup="dialog" class="card-trigger" data-action="Contacter l’équipe" data-category="Événements" data-href="contact.html" type="button"><span class="card-image"><span aria-hidden="true" class="fallback">01</span><img alt="" class="" decoding="async" src="https://www.quboor.org/img/pictures/img1.jpeg"/></span><span class="card-copy"><h3>Préservation des lieux</h3><span class="card-summary">Journée Action Nettoyage</span><span class="card-meta"><span>à venir</span><span>Gratuit</span><span>Disponible</span></span></span><svg aria-hidden="true" class="icon card-chevron" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><div class="card-source" hidden=""><div class="content-inner">
 <p>Mobilisation citoyenne pour nettoyer et restaurer un site prioritaire.</p>
 <p>L’objectif opérationnel proposé est de améliorer la propreté des allées et des espaces communs. Les priorités seront examinées avec les acteurs concernés avant toute intervention, dans le respect des lieux et de la confidentialité.</p><h4>Programme</h4>
-<ul>
-<li>30 bénévoles mobilisés</li>
-<li>100 sépultures nettoyées</li>
-<li>500 Kg de déchets collectées</li>
-</ul>
-<p>Les étapes proposées consistent à préparer les secteurs, collecter et trier les déchets puis contrôler le résultat. Chaque phase fera l’objet d’un bilan des résultats, des difficultés et des corrections à apporter avant la suite.</p><h4>Moyens</h4>
+<p class="programme-step"><strong>Accueil et préparation</strong>La journée débutera par l’accueil des bénévoles, la présentation des zones d’intervention autorisées et le rappel des règles de respect des sépultures. Les participants seront répartis en équipes, avec une distribution du matériel de nettoyage et de protection. L’objectif prévisionnel est de mobiliser 30 bénévoles.</p><p class="programme-step"><strong>Nettoyage sur le terrain</strong>Les équipes procéderont au ramassage des déchets, au nettoyage des allées et à l’entretien léger des sépultures identifiées avec les responsables du site, sans déplacer ni détériorer les éléments funéraires. L’objectif est de nettoyer 100 sépultures, selon les autorisations et les besoins constatés.</p><p class="programme-step"><strong>Collecte et évacuation</strong>Les déchets seront regroupés, triés puis dirigés vers une filière d’évacuation adaptée. Le volume collecté sera consigné, avec un objectif indicatif de 500 kg.</p><p class="programme-step"><strong>Bilan de la journée</strong>Une vérification des zones traitées permettra de constater les résultats et de signaler les anomalies nécessitant une intervention spécialisée. Un bilan recensera les réalisations, les difficultés et les suites à envisager.</p>
+<h4>Moyens</h4>
 <p>Fourniture de matériel (gants, sacs, brosses), coordination logistique.</p>
-<p><strong>Étapes opérationnelles :</strong> Organiser les équipes par zone, vérifier les équipements et consigner les déchets évacués et les anomalies signalées.</p><p><strong>Suivi :</strong> documenter les résultats, identifier les responsables et examiner les difficultés selon les ressources et autorisations disponibles.</p><p>Les ressources envisagées comprennent : équipements de protection, sacs et filière d’évacuation. Les responsabilités, quantités et coûts seront précisés selon les moyens disponibles et les autorisations nécessaires.</p></div>
-</div></article>
-<!-- Project 2 -->
-<article class="event-card"><button aria-haspopup="dialog" class="event-open" type="button"><img alt="" class="event-thumb" src="https://www.quboor.org/img/pictures/img2.jpeg"/>
-<div class="title">
-<h3><i aria-hidden="true" class="fa-solid fa-seedling"></i> Revégétalisation</h3>
-<div class="card-sub">Action écologique durable</div>
-</div>
-<div class="event-date">
-<div class="calendar-icon">📅</div>
-<div class="date-text">à venir</div>
-<span class="event-btn">Gratuit</span>
-<span class="event-btn">Disponible</span>
-</div>
-<i aria-hidden="true" class="fa-solid fa-circle-info event-info"></i></button><div class="event-source" hidden="" id="fr-proj2Content">
-<div class="content-inner">
+<p><strong>Étapes opérationnelles :</strong> Organiser les équipes par zone, vérifier les équipements et consigner les déchets évacués et les anomalies signalées.</p><p><strong>Suivi :</strong> documenter les résultats, identifier les responsables et examiner les difficultés selon les ressources et autorisations disponibles.</p><p>Les ressources envisagées comprennent : équipements de protection, sacs et filière d’évacuation. Les responsabilités, quantités et coûts seront précisés selon les moyens disponibles et les autorisations nécessaires.</p></div></div></article><article class="q-card"><button aria-haspopup="dialog" class="card-trigger" data-action="Contacter l’équipe" data-category="Événements" data-href="contact.html" type="button"><span class="card-image"><span aria-hidden="true" class="fallback">02</span><img alt="" class="" decoding="async" src="https://www.quboor.org/img/pictures/img2.jpeg"/></span><span class="card-copy"><h3>Revégétalisation</h3><span class="card-summary">Action écologique durable</span><span class="card-meta"><span>à venir</span><span>Gratuit</span><span>Disponible</span></span></span><svg aria-hidden="true" class="icon card-chevron" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><div class="card-source" hidden=""><div class="content-inner">
 <p>Nettoyage approfondi et plantation d’arbustes pour une amélioration durable.</p>
 <p>L’objectif opérationnel proposé est de restaurer la végétation adaptée au climat local. Les priorités seront examinées avec les acteurs concernés avant toute intervention, dans le respect des lieux et de la confidentialité.</p><h4>Programme</h4>
-<ul>
-<li>120 arbustes plantés</li>
-<li>Zones périphériques réhabilitées</li>
-<li>Participation d’écoles locales</li>
-</ul>
-<p>Les étapes proposées consistent à repérer les zones autorisées, sélectionner les plants et organiser leur suivi. Chaque phase fera l’objet d’un bilan des résultats, des difficultés et des corrections à apporter avant la suite.</p><h4>Moyens</h4>
+<p class="programme-step"><strong>Repérage et préparation</strong>Les secteurs périphériques à réhabiliter seront identifiés avec les responsables du cimetière. Le choix des plantations tiendra compte du climat, de l’accès à l’eau et de la proximité des sépultures. Les zones autorisées seront débarrassées des déchets et préparées avant les plantations.</p><p class="programme-step"><strong>Plantation collective</strong>Les bénévoles participeront à la préparation des sols, à la mise en terre et au premier arrosage de plants adaptés. Le programme vise la plantation de 120 arbustes, sous réserve de la disponibilité des plants, de l’eau et des autorisations nécessaires.</p><p class="programme-step"><strong>Sensibilisation et participation</strong>Une collaboration avec les écoles locales est envisagée afin d’associer les jeunes à la préservation des espaces communs. Les activités pourront inclure une présentation des espèces retenues, des gestes de plantation et des règles de respect du lieu.</p><p class="programme-step"><strong>Entretien et suivi</strong>Un plan d’arrosage et de suivi de la reprise végétale sera préparé. Les zones réhabilitées seront recensées et les besoins d’entretien identifiés afin de pérenniser l’action. Un bilan permettra d’ajuster les prochaines interventions.</p>
+<h4>Moyens</h4>
 <p>Fourniture de matériel (gants, sacs, matériel de jardinage), coordination logistique.</p>
-<p><strong>Étapes opérationnelles :</strong> Choisir des espèces adaptées au climat et aux emplacements autorisés, prévoir arrosage et suivi de la reprise végétale.</p><p><strong>Suivi :</strong> documenter les résultats, identifier les responsables et examiner les difficultés selon les ressources et autorisations disponibles.</p><p>Les ressources envisagées comprennent : plants adaptés, outils et plan d’arrosage. Les responsabilités, quantités et coûts seront précisés selon les moyens disponibles et les autorisations nécessaires.</p></div>
-</div></article>
-<!-- Project 3 (summary placeholder) -->
-<article class="event-card"><button aria-haspopup="dialog" class="event-open" type="button"><img alt="Toubkal — Haut Atlas" class="event-thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Toubkal_mountain_peak_(Unsplash).jpg/960px-Toubkal_mountain_peak_(Unsplash).jpg" title="Dan Gold — CC0"/>
-<div class="title">
-<h3><i aria-hidden="true" class="fa-solid fa-mountain"></i> Expedition Toubkal</h3>
-<div class="card-sub">Randonnée de levée de dons.</div>
-</div>
-<div class="event-date">
-<div class="calendar-icon">📅</div>
-<div class="date-text">à venir</div>
-<span class="event-btn">500 MAD</span>
-<span class="event-btn">Disponible</span>
-</div>
-<i aria-hidden="true" class="fa-solid fa-circle-info event-info"></i></button><div class="event-source" hidden="" id="fr-proj3Content">
-<div class="content-inner">
+<p><strong>Étapes opérationnelles :</strong> Choisir des espèces adaptées au climat et aux emplacements autorisés, prévoir arrosage et suivi de la reprise végétale.</p><p><strong>Suivi :</strong> documenter les résultats, identifier les responsables et examiner les difficultés selon les ressources et autorisations disponibles.</p><p>Les ressources envisagées comprennent : plants adaptés, outils et plan d’arrosage. Les responsabilités, quantités et coûts seront précisés selon les moyens disponibles et les autorisations nécessaires.</p></div></div></article><article class="q-card"><button aria-haspopup="dialog" class="card-trigger" data-action="Contacter l’équipe" data-category="Événements" data-href="contact.html" type="button"><span class="card-image"><span aria-hidden="true" class="fallback">03</span><img alt="Toubkal — Haut Atlas" class="" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Toubkal_mountain_peak_(Unsplash).jpg/960px-Toubkal_mountain_peak_(Unsplash).jpg" title="Dan Gold — CC0"/></span><span class="card-copy"><h3>Expedition Toubkal</h3><span class="card-summary">Randonnée de levée de dons.</span><span class="card-meta"><span>à venir</span><span>500 MAD</span><span>Disponible</span></span></span><svg aria-hidden="true" class="icon card-chevron" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><div class="card-source" hidden=""><div class="content-inner">
 <p>Ascension du Mont Toubkal dans le cadre d’un trek solidaire visant à collecter des fonds pour soutenir nos actions humanitaires.</p>
 <p>L’objectif opérationnel proposé est de mobiliser des dons par une randonnée responsable. Les priorités seront examinées avec les acteurs concernés avant toute intervention, dans le respect des lieux et de la confidentialité.</p><h4>Programme</h4>
-<ul>
-<li>Lever des fonds pour financer nos projets solidaires</li>
-<li>Sensibiliser à la cause</li>
-<li>Mobiliser une équipe de participants engagés</li>
-</ul>
-<p>Les étapes proposées consistent à évaluer les conditions, préparer les participants et rendre compte des dons. Chaque phase fera l’objet d’un bilan des résultats, des difficultés et des corrections à apporter avant la suite.</p><h4>Moyens</h4>
+<p class="programme-step"><strong>Préparation de l’expédition</strong>Une phase préalable sera consacrée à l’information des participants, à la préparation physique et à la vérification des équipements. Le parcours, le transport, l’hébergement en refuge et l’encadrement par des guides locaux seront organisés selon les conditions disponibles.</p><p class="programme-step"><strong>Randonnée et ascension solidaire</strong>L’équipe effectuera un trek dans le Haut Atlas, avec l’ascension du Toubkal comme objectif. Le déroulement dépendra des conditions météorologiques, de l’état du parcours et des capacités des participants. L’encadrement veillera au respect des consignes de sécurité et de l’environnement.</p><p class="programme-step"><strong>Mobilisation et collecte de dons</strong>Avant et pendant l’événement, les participants seront invités à faire connaître la cause défendue par Quboor et à mobiliser leur entourage autour de la collecte de fonds destinée aux projets solidaires. Les modalités de collecte et de suivi seront précisées avant le départ.</p><p class="programme-step"><strong>Retour et transparence</strong>Après l’expédition, un bilan présentera les résultats de la mobilisation, les dons collectés et leur affectation prévue aux projets. Les enseignements logistiques et les difficultés rencontrées serviront à préparer les prochaines actions.</p>
+<h4>Moyens</h4>
 <p>Trek encadré avec guides locaux, préparation physique en amont, coordination logistique (transport, hébergement en refuge, matériel de montagne).</p>
-<p><strong>Étapes opérationnelles :</strong> Préparer le parcours, vérifier les conditions météorologiques et les capacités des participants, définir les règles de sécurité et de collecte des dons.</p><p><strong>Suivi :</strong> documenter les résultats, identifier les responsables et examiner les difficultés selon les ressources et autorisations disponibles.</p><p>Les ressources envisagées comprennent : encadrement qualifié, équipement adapté et suivi financier. Les responsabilités, quantités et coûts seront précisés selon les moyens disponibles et les autorisations nécessaires.</p></div>
-</div></article>
-<!-- Project 4-->
-<article class="event-card"><button aria-haspopup="dialog" class="event-open" type="button"><img alt="" class="event-thumb" src="https://www.quboor.org/img/pictures/img3.jpeg"/>
-<div class="title">
-<h3><i aria-hidden="true" class="fa-solid fa-people-group"></i> Information &amp; dialogue</h3>
-<div class="card-sub">Sensibilisation aux Droits Sociaux</div>
-</div>
-<div class="event-date">
-<div class="calendar-icon">📅</div>
-<div class="date-text">à venir</div>
-<span class="event-btn">Gratuit</span>
-<span class="event-btn">Disponible</span>
-</div>
-<i aria-hidden="true" class="fa-solid fa-circle-info event-info"></i></button><div class="event-source" hidden="" id="fr-proj4Content">
-<div class="content-inner">
+<p><strong>Étapes opérationnelles :</strong> Préparer le parcours, vérifier les conditions météorologiques et les capacités des participants, définir les règles de sécurité et de collecte des dons.</p><p><strong>Suivi :</strong> documenter les résultats, identifier les responsables et examiner les difficultés selon les ressources et autorisations disponibles.</p><p>Les ressources envisagées comprennent : encadrement qualifié, équipement adapté et suivi financier. Les responsabilités, quantités et coûts seront précisés selon les moyens disponibles et les autorisations nécessaires.</p></div></div></article><article class="q-card"><button aria-haspopup="dialog" class="card-trigger" data-action="Contacter l’équipe" data-category="Événements" data-href="contact.html" type="button"><span class="card-image"><span aria-hidden="true" class="fallback">04</span><img alt="" class="" decoding="async" src="https://www.quboor.org/img/pictures/img3.jpeg"/></span><span class="card-copy"><h3>Information &amp; dialogue</h3><span class="card-summary">Sensibilisation aux Droits Sociaux</span><span class="card-meta"><span>à venir</span><span>Gratuit</span><span>Disponible</span></span></span><svg aria-hidden="true" class="icon card-chevron" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><div class="card-source" hidden=""><div class="content-inner">
 <p>Session dédiée aux différents corps de métiers présents dans les cimetières pour promouvoir les droits sociaux.</p>
 <p>L’objectif opérationnel proposé est de faciliter l’accès à une information sociale fiable. Les priorités seront examinées avec les acteurs concernés avant toute intervention, dans le respect des lieux et de la confidentialité.</p><h4>Programme</h4>
-<ul>
-<li>10 employeurs formés</li>
-<li>Distribution d’un guide pratique</li>
-<li>2 panels de discussion</li>
-</ul>
-<p>Les étapes proposées consistent à recueillir les questions, organiser les échanges et orienter vers les organismes compétents. Chaque phase fera l’objet d’un bilan des résultats, des difficultés et des corrections à apporter avant la suite.</p><h4>Moyens</h4>
+<p class="programme-step"><strong>Accueil et identification des besoins</strong>La rencontre réunira les acteurs des métiers liés aux cimetières afin de recueillir leurs questions et leurs besoins en matière de droits sociaux. Les échanges permettront d’identifier les thèmes prioritaires et les informations à clarifier.</p><p class="programme-step"><strong>Information et formation</strong>Des intervenants qualifiés présenteront les informations vérifiées sur les droits sociaux, les démarches administratives et les dispositifs pertinents. L’objectif prévisionnel est de former ou sensibiliser 10 employeurs, en fonction des inscriptions et des disponibilités.</p><p class="programme-step"><strong>Deux temps de dialogue</strong>Le programme prévoit deux panels de discussion : un premier consacré aux difficultés et besoins exprimés sur le terrain, puis un second consacré aux pistes de solutions et aux démarches d’orientation vers les organismes compétents. Les participants pourront poser leurs questions et partager leurs expériences.</p><p class="programme-step"><strong>Guide pratique et suivi</strong>Un guide pratique sera préparé et distribué aux participants. Les questions individuelles nécessitant un examen spécifique seront orientées vers les interlocuteurs compétents. Un bilan de la rencontre permettra de recenser les besoins de suivi et d’améliorer les futurs échanges.</p>
+<h4>Moyens</h4>
 <p>Rencontres, débats, documentation, sensibilisation et coordination de projets.</p>
-<p><strong>Étapes opérationnelles :</strong> Recueillir les besoins des participants, préparer des informations vérifiées et orienter les questions individuelles vers les organismes compétents.</p><p><strong>Suivi :</strong> documenter les résultats, identifier les responsables et examiner les difficultés selon les ressources et autorisations disponibles.</p><p>Les ressources envisagées comprennent : supports pédagogiques et intervenants qualifiés. Les responsabilités, quantités et coûts seront précisés selon les moyens disponibles et les autorisations nécessaires.</p></div>
-</div></article>
-<br/>
-<br/>
-</article></section><section data-language="ar" dir="rtl">
-<article class="collapsible-card">
-<h1>فعالياتنا</h1>
-<p>
+<p><strong>Étapes opérationnelles :</strong> Recueillir les besoins des participants, préparer des informations vérifiées et orienter les questions individuelles vers les organismes compétents.</p><p><strong>Suivi :</strong> documenter les résultats, identifier les responsables et examiner les difficultés selon les ressources et autorisations disponibles.</p><p>Les ressources envisagées comprennent : supports pédagogiques et intervenants qualifiés. Les responsabilités, quantités et coûts seront précisés selon les moyens disponibles et les autorisations nécessaires.</p></div></div></article></div></section><section data-language="ar" dir="rtl" hidden=""><header class="hero"><div class="hero-media"><img alt="" class="" decoding="async" src="https://www.quboor.org/img/pictures/img1.jpeg"/></div><div class="hero-content"><div class="eyebrow">نعمل معاً</div><h1>فعالياتنا</h1><p>
 تجمع أيامنا التضامنية المتطوعين والشركاء حول أنشطة ملموسة:
 التنظيف، توزيع المواد الغذائية، والتوعية الاجتماعية.
-</p>
-<div>
-</div>
-<!-- Project 1 -->
-<article class="event-card"><button aria-haspopup="dialog" class="event-open" type="button"><img alt="" class="event-thumb" src="https://www.quboor.org/img/pictures/img1.jpeg"/>
-<div class="title">
-<h3><i aria-hidden="true" class="fa-solid fa-broom"></i> الحفاظ على الأماكن</h3>
-<div class="card-sub">يوم عمل للتنظيف</div>
-</div>
-<div class="event-date">
-<div class="calendar-icon">📅</div>
-<div class="date-text">قريباً</div>
-<span class="event-btn">مجاني</span>
-<span class="event-btn">متاح</span>
-</div>
-<i aria-hidden="true" class="fa-solid fa-circle-info event-info"></i></button><div class="event-source" hidden="" id="ar-proj1Content">
-<div class="content-inner">
+</p></div></header><div class="section-head"><h2>الأنشطة القادمة</h2><span class="section-count">4 عناصر</span></div><div class="cards"><article class="q-card"><button aria-haspopup="dialog" class="card-trigger" data-action="تواصل مع الفريق" data-category="الفعاليات" data-href="contact.html?lang=ar" type="button"><span class="card-image"><span aria-hidden="true" class="fallback">01</span><img alt="" class="" decoding="async" src="https://www.quboor.org/img/pictures/img1.jpeg"/></span><span class="card-copy"><h3>الحفاظ على الأماكن</h3><span class="card-summary">يوم عمل للتنظيف</span><span class="card-meta"><span>قريباً</span><span>مجاني</span><span>متاح</span></span></span><svg aria-hidden="true" class="icon card-chevron" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><div class="card-source" hidden=""><div class="content-inner">
 <p>تعبئة مواطنية لتنظيف وترميم موقع ذي أولوية.</p>
 <p>الهدف العملي المقترح هو تحسين نظافة الممرات والمساحات المشتركة. تُراجع الأولويات مع المعنيين قبل التنفيذ، مع احترام حرمة المكان وحماية البيانات.</p><h4>البرنامج</h4>
-<ul>
-<li>مشاركة 30 متطوعاً</li>
-<li>تنظيف 100 قبر</li>
-<li>جمع 500 كغ من النفايات</li>
-</ul>
-<p>خطوات التنفيذ المقترحة: إعداد القطاعات وجمع النفايات وفرزها ومراجعة النتيجة. تُوثق النتائج والصعوبات بعد كل مرحلة وتُراجع قبل الانتقال إلى المرحلة التالية.</p><h4>الوسائل</h4>
+<p class="programme-step"><strong>الاستقبال والتحضير</strong>تبدأ المبادرة باستقبال المتطوعين وتعريفهم بالمناطق المسموح بالتدخل فيها وقواعد احترام حرمة القبور. يُوزَّع المشاركون على فرق ويُسلَّمون أدوات التنظيف ومعدات الوقاية. ويتمثل الهدف المتوقع في تعبئة 30 متطوعاً.</p><p class="programme-step"><strong>التنظيف الميداني</strong>تقوم الفرق بجمع النفايات وتنظيف الممرات والصيانة الخفيفة للقبور المحددة بالتنسيق مع مسؤولي الموقع، دون نقل أو إتلاف أي عنصر جنائزي. ويستهدف البرنامج تنظيف 100 قبر وفق التراخيص والاحتياجات الفعلية.</p><p class="programme-step"><strong>جمع النفايات وإخلاؤها</strong>تُجمع النفايات وتُفرز ثم تُنقل عبر القنوات المناسبة للتخلص منها. وتُسجَّل الكميات المجمعة، بهدف تقديري يبلغ 500 كغ.</p><p class="programme-step"><strong>تقييم اليوم</strong>تُراجع المناطق التي شملها التدخل للتحقق من النتائج والإبلاغ عن الحالات التي تتطلب تدخلاً متخصصاً. ويُعدّ تقرير موجز عن الإنجازات والصعوبات والخطوات المقبلة.</p>
+<h4>الوسائل</h4>
 <p>توفير المعدات (قفازات، أكياس، فرش)، وتنسيق لوجستي.</p>
-<p><strong>خطوات التنفيذ:</strong> تنظيم الفرق حسب المناطق وفحص المعدات وتسجيل النفايات المزالة والملاحظات.</p><p>المتابعة: توثيق النتائج وتحديد المسؤوليات ومراجعة الصعوبات وفق الموارد والتراخيص المتاحة.</p><p>الموارد المقترحة: معدات حماية وأكياس ومسار للتخلص من النفايات. تُحدد المسؤوليات والتكاليف حسب الإمكانات والموافقات المتاحة.</p></div>
-</div></article>
-<!-- Project 2 -->
-<article class="event-card"><button aria-haspopup="dialog" class="event-open" type="button"><img alt="" class="event-thumb" src="https://www.quboor.org/img/pictures/img2.jpeg"/>
-<div class="title">
-<h3><i aria-hidden="true" class="fa-solid fa-seedling"></i> التشجير</h3>
-<div class="card-sub">عمل بيئي مستدام</div>
-</div>
-<div class="event-date">
-<div class="calendar-icon">📅</div>
-<div class="date-text">قريباً</div>
-<span class="event-btn">مجاني</span>
-<span class="event-btn">متاح</span>
-</div>
-<i aria-hidden="true" class="fa-solid fa-circle-info event-info"></i></button><div class="event-source" hidden="" id="ar-proj2Content">
-<div class="content-inner">
+<p><strong>خطوات التنفيذ:</strong> تنظيم الفرق حسب المناطق وفحص المعدات وتسجيل النفايات المزالة والملاحظات.</p><p>المتابعة: توثيق النتائج وتحديد المسؤوليات ومراجعة الصعوبات وفق الموارد والتراخيص المتاحة.</p><p>الموارد المقترحة: معدات حماية وأكياس ومسار للتخلص من النفايات. تُحدد المسؤوليات والتكاليف حسب الإمكانات والموافقات المتاحة.</p></div></div></article><article class="q-card"><button aria-haspopup="dialog" class="card-trigger" data-action="تواصل مع الفريق" data-category="الفعاليات" data-href="contact.html?lang=ar" type="button"><span class="card-image"><span aria-hidden="true" class="fallback">02</span><img alt="" class="" decoding="async" src="https://www.quboor.org/img/pictures/img2.jpeg"/></span><span class="card-copy"><h3>التشجير</h3><span class="card-summary">عمل بيئي مستدام</span><span class="card-meta"><span>قريباً</span><span>مجاني</span><span>متاح</span></span></span><svg aria-hidden="true" class="icon card-chevron" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><div class="card-source" hidden=""><div class="content-inner">
 <p>تنظيف شامل وزراعة شجيرات من أجل تحسين مستدام.</p>
 <p>الهدف العملي المقترح هو استعادة الغطاء النباتي الملائم للمناخ. تُراجع الأولويات مع المعنيين قبل التنفيذ، مع احترام حرمة المكان وحماية البيانات.</p><h4>البرنامج</h4>
-<ul>
-<li>غرس 120 شجيرة</li>
-<li>إعادة تأهيل المناطق المحيطة</li>
-<li>مشاركة مدارس محلية</li>
-</ul>
-<p>خطوات التنفيذ المقترحة: تحديد المناطق المسموح بها واختيار النباتات وتنظيم متابعتها. تُوثق النتائج والصعوبات بعد كل مرحلة وتُراجع قبل الانتقال إلى المرحلة التالية.</p><h4>الوسائل</h4>
+<p class="programme-step"><strong>تحديد المناطق والتحضير</strong>تُحدد المناطق المحيطة المراد تأهيلها بالتنسيق مع مسؤولي المقبرة. ويُراعى عند اختيار النباتات المناخ وتوفر المياه والقرب من القبور. وتُنظف المناطق المسموح بها وتُهيأ قبل الغرس.</p><p class="programme-step"><strong>الغرس الجماعي</strong>يساهم المتطوعون في إعداد التربة وغرس النباتات الملائمة وسقيها لأول مرة. ويهدف البرنامج إلى غرس 120 شجيرة، رهناً بتوفر النباتات والمياه والتراخيص اللازمة.</p><p class="programme-step"><strong>التوعية والمشاركة</strong>يُقترح التعاون مع المدارس المحلية لإشراك الشباب في الحفاظ على المساحات المشتركة. ويمكن أن تشمل الأنشطة التعريف بالنباتات المختارة وطرق الغرس وقواعد احترام المكان.</p><p class="programme-step"><strong>الصيانة والمتابعة</strong>تُعد خطة للسقي ومتابعة نمو النباتات، وتُوثق المناطق المؤهلة وتُحدد احتياجات الصيانة لضمان استدامة المبادرة. كما تُراجع النتائج لتطوير التدخلات المقبلة.</p>
+<h4>الوسائل</h4>
 <p>توفير المعدات (قفازات، أكياس، أدوات البستنة) وتنسيق لوجستي.</p>
-<p><strong>خطوات التنفيذ:</strong> اختيار أنواع ملائمة للمناخ والمواقع المسموح بها وتخطيط الري ومتابعة نمو النباتات.</p><p>المتابعة: توثيق النتائج وتحديد المسؤوليات ومراجعة الصعوبات وفق الموارد والتراخيص المتاحة.</p><p>الموارد المقترحة: نباتات ملائمة وأدوات وخطة ري. تُحدد المسؤوليات والتكاليف حسب الإمكانات والموافقات المتاحة.</p></div>
-</div></article>
-<!-- Project 3 -->
-<article class="event-card"><button aria-haspopup="dialog" class="event-open" type="button"><img alt="Toubkal — Haut Atlas" class="event-thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Toubkal_mountain_peak_(Unsplash).jpg/960px-Toubkal_mountain_peak_(Unsplash).jpg" title="Dan Gold — CC0"/>
-<div class="title">
-<h3><i aria-hidden="true" class="fa-solid fa-mountain"></i> رحلة توبقال</h3>
-<div class="card-sub">رحلة لجمع التبرعات.</div>
-</div>
-<div class="event-date">
-<div class="calendar-icon">📅</div>
-<div class="date-text">قريباً</div>
-<span class="event-btn">500 درهم</span>
-<span class="event-btn">متاح</span>
-</div>
-<i aria-hidden="true" class="fa-solid fa-circle-info event-info"></i></button><div class="event-source" hidden="" id="ar-proj3Content">
-<div class="content-inner">
+<p><strong>خطوات التنفيذ:</strong> اختيار أنواع ملائمة للمناخ والمواقع المسموح بها وتخطيط الري ومتابعة نمو النباتات.</p><p>المتابعة: توثيق النتائج وتحديد المسؤوليات ومراجعة الصعوبات وفق الموارد والتراخيص المتاحة.</p><p>الموارد المقترحة: نباتات ملائمة وأدوات وخطة ري. تُحدد المسؤوليات والتكاليف حسب الإمكانات والموافقات المتاحة.</p></div></div></article><article class="q-card"><button aria-haspopup="dialog" class="card-trigger" data-action="تواصل مع الفريق" data-category="الفعاليات" data-href="contact.html?lang=ar" type="button"><span class="card-image"><span aria-hidden="true" class="fallback">03</span><img alt="Toubkal — Haut Atlas" class="" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Toubkal_mountain_peak_(Unsplash).jpg/960px-Toubkal_mountain_peak_(Unsplash).jpg" title="Dan Gold — CC0"/></span><span class="card-copy"><h3>رحلة توبقال</h3><span class="card-summary">رحلة لجمع التبرعات.</span><span class="card-meta"><span>قريباً</span><span>500 درهم</span><span>متاح</span></span></span><svg aria-hidden="true" class="icon card-chevron" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><div class="card-source" hidden=""><div class="content-inner">
 <p>صعود جبل توبقال في إطار رحلة تضامنية تهدف إلى جمع التبرعات لدعم أنشطتنا الإنسانية.</p>
 <p>الهدف العملي المقترح هو حشد التبرعات عبر رحلة مسؤولة. تُراجع الأولويات مع المعنيين قبل التنفيذ، مع احترام حرمة المكان وحماية البيانات.</p><h4>البرنامج</h4>
-<ul>
-<li>جمع التبرعات لتمويل مشاريعنا التضامنية</li>
-<li>التوعية بالقضية</li>
-<li>تعبئة فريق من المشاركين الملتزمين</li>
-</ul>
-<p>خطوات التنفيذ المقترحة: تقييم الظروف وإعداد المشاركين وتوثيق التبرعات. تُوثق النتائج والصعوبات بعد كل مرحلة وتُراجع قبل الانتقال إلى المرحلة التالية.</p><h4>الوسائل</h4>
+<p class="programme-step"><strong>التحضير للرحلة</strong>تُخصص مرحلة مسبقة لتعريف المشاركين بالرحلة والإعداد البدني والتحقق من المعدات. ويُنظم المسار والنقل والإقامة في الملجأ الجبلي والتأطير بواسطة مرشدين محليين وفق الإمكانات المتاحة.</p><p class="programme-step"><strong>المشي الجبلي والصعود التضامني</strong>يقوم الفريق برحلة مشي في الأطلس الكبير بهدف صعود جبل توبقال. ويرتبط تنفيذ المسار بالظروف الجوية وحالة الطريق وقدرات المشاركين. ويحرص المؤطرون على احترام قواعد السلامة والبيئة.</p><p class="programme-step"><strong>التعبئة وجمع التبرعات</strong>يُدعى المشاركون قبل الفعالية وأثناءها إلى التعريف بقضية قبور وحشد الدعم من محيطهم لجمع التبرعات المخصصة للمشاريع التضامنية. وتُحدد آليات الجمع والمتابعة قبل الانطلاق.</p><p class="programme-step"><strong>العودة والشفافية</strong>بعد الرحلة، يُعرض تقرير عن نتائج التعبئة والتبرعات المجمعة وأوجه تخصيصها المقترحة للمشاريع. وتُستخلص الدروس التنظيمية والصعوبات لتطوير الأنشطة المقبلة.</p>
+<h4>الوسائل</h4>
 <p>رحلة مؤطرة مع مرشدين محليين، إعداد بدني مسبق، وتنسيق لوجستي (النقل، الإقامة في الملجأ الجبلي، معدات التسلق).</p>
-<p><strong>خطوات التنفيذ:</strong> إعداد المسار والتحقق من الطقس وقدرات المشاركين وتحديد قواعد السلامة وجمع التبرعات.</p><p>المتابعة: توثيق النتائج وتحديد المسؤوليات ومراجعة الصعوبات وفق الموارد والتراخيص المتاحة.</p><p>الموارد المقترحة: تأطير مؤهل ومعدات مناسبة ومتابعة مالية. تُحدد المسؤوليات والتكاليف حسب الإمكانات والموافقات المتاحة.</p></div>
-</div></article>
-<!-- Project 4-->
-<article class="event-card"><button aria-haspopup="dialog" class="event-open" type="button"><img alt="" class="event-thumb" src="https://www.quboor.org/img/pictures/img3.jpeg"/>
-<div class="title">
-<h3><i aria-hidden="true" class="fa-solid fa-people-group"></i> المعلومة والحوار</h3>
-<div class="card-sub">التوعية بالحقوق الاجتماعية</div>
-</div>
-<div class="event-date">
-<div class="calendar-icon">📅</div>
-<div class="date-text">قريباً</div>
-<span class="event-btn">مجاني</span>
-<span class="event-btn">متاح</span>
-</div>
-<i aria-hidden="true" class="fa-solid fa-circle-info event-info"></i></button><div class="event-source" hidden="" id="ar-proj4Content">
-<div class="content-inner">
+<p><strong>خطوات التنفيذ:</strong> إعداد المسار والتحقق من الطقس وقدرات المشاركين وتحديد قواعد السلامة وجمع التبرعات.</p><p>المتابعة: توثيق النتائج وتحديد المسؤوليات ومراجعة الصعوبات وفق الموارد والتراخيص المتاحة.</p><p>الموارد المقترحة: تأطير مؤهل ومعدات مناسبة ومتابعة مالية. تُحدد المسؤوليات والتكاليف حسب الإمكانات والموافقات المتاحة.</p></div></div></article><article class="q-card"><button aria-haspopup="dialog" class="card-trigger" data-action="تواصل مع الفريق" data-category="الفعاليات" data-href="contact.html?lang=ar" type="button"><span class="card-image"><span aria-hidden="true" class="fallback">04</span><img alt="" class="" decoding="async" src="https://www.quboor.org/img/pictures/img3.jpeg"/></span><span class="card-copy"><h3>المعلومة والحوار</h3><span class="card-summary">التوعية بالحقوق الاجتماعية</span><span class="card-meta"><span>قريباً</span><span>مجاني</span><span>متاح</span></span></span><svg aria-hidden="true" class="icon card-chevron" viewbox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button><div class="card-source" hidden=""><div class="content-inner">
 <p>جلسة مخصصة لمختلف المهن الموجودة في المقابر من أجل تعزيز الحقوق الاجتماعية.</p>
 <p>الهدف العملي المقترح هو تيسير الوصول إلى معلومات اجتماعية موثوقة. تُراجع الأولويات مع المعنيين قبل التنفيذ، مع احترام حرمة المكان وحماية البيانات.</p><h4>البرنامج</h4>
-<ul>
-<li>تكوين 10 مشغلين</li>
-<li>توزيع دليل عملي</li>
-<li>جلستا نقاش</li>
-</ul>
-<p>خطوات التنفيذ المقترحة: جمع الأسئلة وتنظيم الحوار والتوجيه إلى الجهات المختصة. تُوثق النتائج والصعوبات بعد كل مرحلة وتُراجع قبل الانتقال إلى المرحلة التالية.</p><h4>الوسائل</h4>
+<p class="programme-step"><strong>الاستقبال وتحديد الاحتياجات</strong>يجمع اللقاء العاملين في المهن المرتبطة بالمقابر للاستماع إلى أسئلتهم واحتياجاتهم في مجال الحقوق الاجتماعية. وتساعد النقاشات على تحديد المواضيع ذات الأولوية والمعلومات التي تحتاج إلى توضيح.</p><p class="programme-step"><strong>الإعلام والتكوين</strong>يقدم متدخلون مؤهلون معلومات موثوقة عن الحقوق الاجتماعية والإجراءات الإدارية والآليات ذات الصلة. ويستهدف البرنامج تكوين أو توعية 10 مشغلين، وفق التسجيلات والإمكانات المتاحة.</p><p class="programme-step"><strong>جلستا حوار</strong>يتضمن البرنامج جلستين للنقاش: تُخصص الأولى للصعوبات والاحتياجات المعبر عنها ميدانياً، والثانية لبحث الحلول الممكنة وسبل التوجيه إلى الجهات المختصة. ويُتاح للمشاركين طرح الأسئلة وتبادل التجارب.</p><p class="programme-step"><strong>دليل عملي ومتابعة</strong>يُعد دليل عملي ويُوزع على المشاركين. وتُحال الأسئلة الفردية التي تتطلب دراسة خاصة إلى الجهات المختصة. ويُعد تقرير لتحديد احتياجات المتابعة وتحسين اللقاءات المقبلة.</p>
+<h4>الوسائل</h4>
 <p>لقاءات، نقاشات، توثيق، توعية وتنسيق المشاريع.</p>
-<p><strong>خطوات التنفيذ:</strong> جمع احتياجات المشاركين وإعداد معلومات موثوقة وتوجيه الأسئلة الفردية إلى الجهات المختصة.</p><p>المتابعة: توثيق النتائج وتحديد المسؤوليات ومراجعة الصعوبات وفق الموارد والتراخيص المتاحة.</p><p>الموارد المقترحة: مواد توعوية ومتدخلون مؤهلون. تُحدد المسؤوليات والتكاليف حسب الإمكانات والموافقات المتاحة.</p></div>
-</div></article>
-<br/>
-</article></section></main><script>const $=id=>document.getElementById(id);let lang='fr';function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'فعالياتنا - قبور':'Nos événements - Quboor';document.querySelectorAll('[data-language]').forEach(x=>x.hidden=x.dataset.language!==l);document.querySelectorAll('[data-fr][data-ar]').forEach(x=>x.textContent=x.dataset[l]);document.querySelectorAll('[data-fr-href]').forEach(x=>x.href=x.dataset[l+'Href']);document.querySelectorAll('[data-fr-src]').forEach(x=>x.src=x.dataset[l+'Src']);$('language').setAttribute('aria-checked',String(l==='ar'));}function drawer(on){$('siteDrawer').classList.toggle('open',on);$('siteDrawer').inert=!on;$('siteDrawer').setAttribute('aria-hidden',String(!on));$('drawerOverlay').hidden=!on;$('menuToggle').setAttribute('aria-expanded',String(on));} $('menuToggle').onclick=()=>drawer(true);$('drawerClose').onclick=$('drawerOverlay').onclick=()=>drawer(false);$('language').onclick=()=>setLang(lang==='fr'?'ar':'fr');$('eventsLink').onclick=e=>{e.preventDefault();drawer(false)};document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});function theme(d){document.documentElement.dataset.theme=d?'dark':'light';document.body.classList.toggle('dark-mode',d);$('themeToggle').setAttribute('aria-pressed',String(d));$('themeToggle').innerHTML='<i class="fa-solid fa-'+(d?'sun':'moon')+'"></i>';try{localStorage.setItem('quboor-theme',d?'dark':'light')}catch(e){}}try{theme(localStorage.getItem('quboor-theme')==='dark')}catch(e){theme(false)}$('themeToggle').onclick=()=>theme(document.documentElement.dataset.theme!=='dark');setLang(new URLSearchParams(location.search).get('lang')==='ar'?'ar':'fr');</script><style id="q38-unified">
-#siteDrawer#siteDrawer{position:fixed!important;inset:0 auto 0 0!important;width:min(320px,86vw)!important;height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;padding:18px!important;display:flex!important;flex-direction:column!important;gap:0!important;overflow-y:auto!important;direction:ltr!important;background:#f5f5f5!important;color:#244c3d!important;z-index:3000!important;transform:translateX(-105%)!important;border:0!important;border-radius:0!important;box-shadow:none!important}#siteDrawer#siteDrawer.open{transform:translateX(0)!important}#drawerOverlay{position:fixed!important;inset:0!important;z-index:2999!important;background:#0007!important}#drawerOverlay[hidden]{display:none!important}
-#siteDrawer#siteDrawer .drawer-head{display:flex!important;justify-content:space-between!important;align-items:center!important;margin:0 0 24px!important;padding:0!important;flex-shrink:0!important;background:transparent!important;border:0!important}#siteDrawer#siteDrawer .drawer-head :is(a,button){display:grid!important;place-items:center!important;width:44px!important;height:44px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#c49a54!important;font-size:21px!important;position:static!important}#siteDrawer .drawer-home span{display:none!important}
-#siteDrawer#siteDrawer .drawer-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;flex-shrink:0!important;direction:ltr!important}#siteDrawer#siteDrawer .drawer-links a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:64px!important;width:auto!important;padding:8px 3px!important;margin:0!important;border:0!important;border-radius:7px!important;background:transparent!important;color:inherit!important;text-decoration:none!important;font:12px 'Source Serif 4',Georgia,serif!important;box-shadow:none!important;text-align:center!important}html[lang=ar] #siteDrawer#siteDrawer .drawer-links a{font-family:Cairo,sans-serif!important}#siteDrawer#siteDrawer .drawer-links a span{color:inherit!important;background:transparent!important}#siteDrawer#siteDrawer i{color:#c49a54!important;background:transparent!important;border:0!important;box-shadow:none!important}#siteDrawer#siteDrawer .drawer-links i{font-size:19.5px!important;width:auto!important}#siteDrawer#siteDrawer .drawer-links a:is(:hover,[aria-current=page]){background:#e5ebe5!important}
-#siteDrawer#siteDrawer .drawer-language{position:static!important;display:flex!important;justify-content:center!important;margin-top:auto!important;padding:18px 0 max(12px,env(safe-area-inset-bottom))!important;border:0!important;background:transparent!important;flex-shrink:0!important}#siteDrawer#siteDrawer #language{display:grid!important;grid-template-columns:1fr 1fr!important;direction:ltr!important;width:190px!important;min-height:40px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important}#siteDrawer#siteDrawer #language::before,#siteDrawer#siteDrawer #language::after{display:none!important}#siteDrawer#siteDrawer #language span{color:inherit!important;background:transparent!important;opacity:.65;padding:8px!important;border-bottom:2px solid transparent!important;font-size:12px!important}#siteDrawer#siteDrawer #language span:first-child{font-family:'Source Serif 4',Georgia,serif!important}#siteDrawer#siteDrawer #language span:last-child{font-family:Cairo,sans-serif!important}#siteDrawer#siteDrawer #language[aria-checked=false] span:first-child,#siteDrawer#siteDrawer #language[aria-checked=true] span:last-child{opacity:1;font-weight:700;border-bottom-color:#c49a54!important}
-html[data-theme=dark] #siteDrawer#siteDrawer,html.dark #siteDrawer#siteDrawer,body.dark-mode #siteDrawer#siteDrawer{background:#244c3d!important;color:#f3c8b2!important}html[data-theme=dark] #siteDrawer#siteDrawer .drawer-links a:is(:hover,[aria-current=page]),html.dark #siteDrawer#siteDrawer .drawer-links a:is(:hover,[aria-current=page]),body.dark-mode #siteDrawer#siteDrawer .drawer-links a:is(:hover,[aria-current=page]){background:#35634e!important}
-html body #themeToggle#themeToggle,html body #visitTheme#visitTheme,html[data-theme=dark] #themeToggle#themeToggle,html[data-theme=dark] #visitTheme#visitTheme{background:transparent!important;border:0!important;box-shadow:none!important;color:#c49a54!important;outline:0!important}#themeToggle i,#visitTheme i{color:#c49a54!important}#themeToggle:focus-visible,#visitTheme:focus-visible{outline:2px solid #c49a54!important}
-</style><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet"/><style id="quboor-v39-colors">
-html body :is(#menuToggle#menuToggle,#backSite#backSite,#themeToggle#themeToggle,#visitTheme#visitTheme){color:#c49a54!important;background:transparent!important;border:0!important;box-shadow:none!important}
-html body :is(#menuToggle#menuToggle,#backSite#backSite,#themeToggle#themeToggle,#visitTheme#visitTheme) i{color:inherit!important}
-html:is([data-theme=dark],.dark) body :is(#menuToggle#menuToggle,#backSite#backSite,#themeToggle#themeToggle,#visitTheme#visitTheme),html body.dark-mode :is(#menuToggle#menuToggle,#backSite#backSite,#themeToggle#themeToggle,#visitTheme#visitTheme){color:#fff!important}
-html:is([data-theme=dark],.dark) #siteDrawer#siteDrawer,html body.dark-mode #siteDrawer#siteDrawer{color:#fff!important}
-html:is([data-theme=dark],.dark) #siteDrawer#siteDrawer :is(.drawer-links a,.drawer-links a span,#language#language,#language#language span),html body.dark-mode #siteDrawer#siteDrawer :is(.drawer-links a,.drawer-links a span,#language#language,#language#language span){color:#fff!important}
-html:is([data-theme=dark],.dark) #siteDrawer#siteDrawer #language span,html body.dark-mode #siteDrawer#siteDrawer #language span{opacity:1!important}
-</style><style id="q44-header-gold">html body nav.top-nav,html body #visitNav{border-bottom:2px solid #c49a54!important}html[data-theme=dark] body nav.top-nav,html.dark body nav.top-nav,html body.dark-mode nav.top-nav,html[data-theme=dark] body #visitNav,html.dark body #visitNav,html body.dark-mode #visitNav{border-bottom:2px solid #927342!important}</style><script>(()=>{const dlg=document.createElement('dialog');dlg.className='event-dialog';document.body.append(dlg);document.querySelectorAll('.event-open').forEach(btn=>btn.addEventListener('click',()=>{const ar=btn.closest('[data-language]').dataset.language==='ar';dlg.dir=ar?'rtl':'ltr';dlg.replaceChildren();const head=document.createElement('header'),title=document.createElement('h3'),close=document.createElement('button');title.textContent=btn.querySelector('h3').textContent.trim();close.textContent='×';close.setAttribute('aria-label',ar?'إغلاق':'Fermer');close.onclick=()=>dlg.close();head.append(title,close);dlg.append(head,btn.querySelector('.event-thumb').cloneNode(true));const nav=document.createElement('nav'),body=document.createElement('div');nav.className='event-tabs';body.className='event-detail';const groups=[{name:ar?'التقديم':'Présentation',nodes:[]}];for(const n of btn.parentElement.querySelector('.content-inner').children){if(n.tagName==='H4')groups.push({name:n.textContent,nodes:[]});else groups.at(-1).nodes.push(n)}groups.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.name;b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));body.replaceChildren(...g.nodes.map(n=>n.cloneNode(true)));body.scrollTop=0};nav.append(b);if(i===0)b.click()});dlg.append(nav,body);dlg.showModal()}));dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}})})();</script><style id="q69">nav.top-nav:not(.legacy-nav),#visitNav{position:fixed!important;top:8px!important;left:8px!important;right:8px!important;width:calc(100% - 16px)!important;max-width:900px!important;height:68px!important;margin:0 auto!important;box-sizing:border-box!important;animation:none!important;border-radius:7px!important}nav.top-nav:not(.legacy-nav) img.logo,#visitBrand{height:56px!important;width:auto!important;max-width:65%!important;object-fit:contain!important;background:transparent!important;padding:0!important;margin:0!important;filter:none!important}.event-tabs{gap:5px!important;padding:10px!important;background:#f5f5f5!important;border-bottom:1px solid #c49a5466}.event-tabs button{border:1px solid #c49a5466!important;border-radius:7px!important;color:#244c3d!important;padding:9px 12px!important;transition:background .2s,color .2s}.event-tabs button[aria-pressed=true]{background:#244c3d!important;color:#fff!important;border-color:#c49a54!important}html[data-theme=dark] .event-tabs{background:#142c23!important}html[data-theme=dark] .event-tabs button{color:#f5f5f5!important} @media(prefers-reduced-motion:reduce){.q-carousel img,.legal-chevron{transition:none!important}}</style><script id="q70-navigation">window.q70Navigate=function(url){location.assign(url)};</script><style id="q71-drawer">#siteDrawer#siteDrawer .drawer-head{justify-content:flex-end!important;direction:ltr!important}#siteDrawer#siteDrawer .drawer-head #drawerClose{margin-left:auto!important}</style><style id="q72-centered">html body nav.top-nav:not(.legacy-nav) img.logo,html body #visitNav #visitBrand{position:absolute!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;height:56px!important;width:auto!important;max-width:calc(100% - 112px)!important;object-fit:contain!important;pointer-events:none}html body nav.top-nav:not(.legacy-nav),html body #visitNav{justify-content:space-between!important;direction:ltr!important}</style><style id="q73-theme-position">html body nav.top-nav:not(.legacy-nav) #themeToggle#themeToggle,html body #visitNav#visitNav #visitTheme#visitTheme{position:absolute!important;inset:auto!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;line-height:1!important;animation:none!important;z-index:2!important}html body nav.top-nav:not(.legacy-nav) #themeToggle#themeToggle i,html body #visitNav#visitNav #visitTheme#visitTheme i{margin:0!important;line-height:1!important}</style><style id="q74-gold-card">:root{--q74-gold:#c49a54}html[data-theme="dark"],html.dark,body.dark,body.dark-mode{--q74-gold:#dfb978}.events-page > section > .collapsible-card{border-top:3px solid var(--q74-gold)!important;box-sizing:border-box}</style><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><style id="q77-uniform">
-:root{--q77-font:'Amiri',serif;--q77-title:clamp(20px,4.5vw,30px);--q77-top:84px}
-html:lang(ar),[lang="ar"]{--q77-font:'Cairo',sans-serif} [lang="fr"]{--q77-font:'Amiri',serif}
-html body,html body :where(*):not(i):not(svg):not(svg *):not([class*="fa-"]):not(.fa):not(.fas):not(.far):not(.fab):not([class*="material-icons"]){font-family:var(--q77-font)!important}
-html body :is(h1,.legal-card summary>strong,#toolsContainer .tool-card h3){font-size:var(--q77-title)!important}
-html body :is(p,span,strong,small,a,button,input,textarea,select,label,h1,h2,h3,h4,h5,h6,li,summary,div):not([class*="fa-"]):not([class*="material-icons"]){font-family:var(--q77-font)!important}html body main:not(#phone),html body #main,html body.dark-mode #main,html.dark body #main{box-sizing:border-box!important;margin-top:0!important;padding-top:var(--q77-top)!important}html body main.events-page>section,html body .events-page .collapsible-card{margin-top:0!important}</style><style id="q78-background">.event-card,.collapsible-card2:has(.project-thumb){position:relative;isolation:isolate;overflow:hidden}.q78-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:.09!important;pointer-events:none;z-index:-1;border-radius:inherit}html[data-theme=dark] .q78-photo{opacity:.13!important}.event-open,.card-header:has(.project-thumb){position:relative;background:transparent!important}</style><script id="q78-photo-script">(()=>{document.querySelectorAll('.event-card,.collapsible-card2').forEach(card=>{const img=card.querySelector('.event-thumb,.project-thumb');if(!img)return;const bg=img.cloneNode(false);bg.className='q78-photo';bg.alt='';bg.removeAttribute('title');bg.setAttribute('aria-hidden','true');card.prepend(bg)})})();</script><style id="q79">.event-card .event-open,.collapsible-card2 .card-header{display:grid!important;grid-template-columns:minmax(0,1fr) 30px!important;align-items:center!important;gap:12px!important;padding:16px!important;text-align:start!important}.event-open>.event-thumb,.card-header>.project-thumb{display:none!important}.event-open .title,.card-header .title{grid-column:1!important;grid-row:1!important;min-width:0}.event-open>.event-info,.card-header>.card-arrow{grid-column:2!important;grid-row:1!important;justify-self:center}.q78-photo{opacity:.18!important}html[data-theme=dark] .q78-photo,html.dark .q78-photo,body.dark-mode .q78-photo{opacity:.07!important}.event-dialog>img,.project-dialog>img{display:block!important;width:100%!important;height:clamp(110px,22dvh,200px)!important;object-fit:cover!important;flex-shrink:0}.event-dialog,.project-dialog{overflow:hidden}.event-detail,.project-detail{min-height:0;overflow:auto}.event-tabs,.project-tabs{flex-shrink:0;overflow-x:auto}.q79-motion{translate:var(--q79-x,0px) 0;opacity:var(--q79-o,1);will-change:translate,opacity}@media(prefers-reduced-motion:reduce){.q79-motion{translate:none!important;opacity:1!important}}</style><script id="q79-motion">(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cards=[...document.querySelectorAll('.event-card,.collapsible-card2:has(.project-thumb)')];let pending=false;function draw(){pending=false;const h=innerHeight;let i=0;for(const c of cards){if(!c.getClientRects().length)continue;const r=c.getBoundingClientRect(),edge=Math.min(1,Math.max(0,Math.min((h-r.top)/Math.min(150,r.height),(r.bottom-78)/Math.min(150,r.height))));const sign=i++%2?1:-1;c.classList.add('q79-motion');c.style.setProperty('--q79-x',`${sign*(1-edge)*34}px`);c.style.setProperty('--q79-o',String(.35+.65*edge));}}function schedule(){if(!pending){pending=true;requestAnimationFrame(draw)}}addEventListener('scroll',schedule,{passive:true,capture:true});addEventListener('resize',schedule);document.addEventListener('click',schedule);schedule()})();</script><style id="q80">main.missions-page,main.events-page,main#main{box-sizing:border-box!important;max-width:900px!important;width:100%!important;padding-inline:8px!important}.missions-grid,.features-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important}.features-card:has(.features-list),.events-page .collapsible-card:has(.event-card),#main .collapsible-card:has(.collapsible-card2){padding-inline:0!important;border-inline:0!important;background:transparent!important;box-shadow:none!important}main .event-card,main .collapsible-card2:has(.project-thumb){display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:12px 0!important;padding:0!important;border-radius:9px!important;border:1px solid #c49a5466!important}main .event-card .event-open,main .collapsible-card2 .card-header{box-sizing:border-box!important;width:100%!important;min-height:96px!important;display:grid!important;grid-template-columns:30px minmax(0,1fr) 30px!important;gap:12px!important;padding:16px!important;text-align:center!important;align-items:center!important}main .event-open .title,main .card-header .title{grid-column:2!important;grid-row:1!important;text-align:center!important;align-items:center!important;justify-self:stretch!important}main .event-open .title h3,main .card-header .title h3{font-size:17px!important;margin:0 0 5px!important;text-align:center!important}main .event-open .card-sub,main .card-header .card-sub{font-size:13px!important;text-align:center!important}main .event-open>.event-info,main .card-header>.card-arrow{grid-column:3!important;grid-row:1!important;justify-self:center!important}main .event-open .event-date{grid-column:2!important;grid-row:2!important;justify-content:center!important;text-align:center!important;margin:0!important;width:100%!important}main .event-open .event-date>*{margin:0!important}.q80-credit{display:block!important;position:static!important;font-size:10px!important;text-align:center!important;opacity:.75;background:none!important;color:inherit!important;margin:4px 0!important}.q80-credit a{color:inherit!important}.hero .q80-slogan{font-style:italic!important;font-weight:400!important;text-align:center!important;margin:10px 0 2px!important}.q80-contact{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:8px!important;padding:18px!important;margin:10px 0!important;text-align:center!important}.q80-contact .actions{display:flex;justify-content:center}.q80-contact .btn i{margin-inline-end:10px}</style><style id="q81">
-.event-dialog[open],.project-dialog[open]{position:fixed!important;inset:0!important;margin:auto!important;box-sizing:border-box!important;width:90vw!important;max-width:90vw!important;max-height:90dvh!important;overflow:hidden!important;padding:0!important;gap:0!important}
-.event-dialog>img,.project-dialog>img{order:-2;display:block!important;width:100%!important;max-width:100%!important;height:clamp(90px,22dvh,200px)!important;object-fit:cover!important;flex-shrink:0!important;margin:0!important;border-radius:0!important}
-.event-dialog>header,.project-dialog>header{order:-1;position:static!important;flex-shrink:0!important;padding:8px 12px!important;justify-content:center!important;text-align:center!important}
-.event-dialog>header>button,.project-dialog>header>button{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;inset-inline-start:auto!important;inset-inline-end:auto!important;right:8px!important;margin:0!important;width:36px!important;height:36px!important;display:grid!important;place-items:center!important;padding:0!important;line-height:1!important;border-radius:50%!important;background:#244c3d!important;color:#f5f5f5!important;z-index:10!important}
-.event-dialog>nav,.project-dialog>nav{flex-shrink:0!important;max-width:100%!important;overflow-x:auto!important}
-.event-dialog>.event-detail,.project-dialog>.project-detail{flex:1 1 auto!important;min-height:0!important;min-width:0!important;overflow:auto!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
-
-.event-card .event-date :is(.date-text,.event-btn){background:#f5f5f5!important;color:#244c3d!important;border-radius:5px!important;padding:3px 7px!important;opacity:1!important}html[data-theme=dark] .event-card .event-date :is(.date-text,.event-btn),html.dark .event-card .event-date :is(.date-text,.event-btn),body.dark-mode .event-card .event-date :is(.date-text,.event-btn){background:#80b39a!important;color:#173b2e!important}
-</style><style id="q82-alignment">
-html body :is(main,.event-dialog,.project-dialog) :is(h1,h2,h3,h4,h5,h6){text-align:center!important}
-html body :is(main,.event-dialog,.project-dialog) p,html body :is(.event-detail,.project-detail,.content-inner) :is(p,li,.expanded-description){text-align:justify!important;text-align-last:auto!important}
-html body main :is(.event-open,.card-header,.event-card .title,.collapsible-card2 .title,.card-sub,.event-date,.contribution,.q80-contact){text-align:center!important}
-html body main :is(.event-open,.card-header,.contribution,.q80-contact) :is(p,.card-sub,.title){text-align:center!important}
-html body main :is(.hero-subtitle,.hero-subtitle2,.q80-slogan){text-align:center!important}
-html body :is(.event-dialog,.project-dialog) :is(nav,nav button,header){text-align:center!important}
-</style><style id="q83-intro-margins">
-html body main :is(.hero,.hero-card,.collapsible-card,.contribution,.q80-contact) > p:not(.q80-slogan){display:block!important;box-sizing:border-box!important;width:90%!important;max-width:none!important;margin:12px 5%!important;padding-inline:0!important;text-align:justify!important;text-align-last:auto!important;}
-</style><style id="q98-icon-glaze">
-:root{--q98-highlight:rgba(222,181,104,.48);--q98-edge:rgba(123,88,36,.38);--q98-shadow:rgba(36,76,61,.28)}
-html[data-theme="dark"],html.dark,body.dark,body.dark-mode,body[data-theme="dark"]{--q98-highlight:rgba(157,192,169,.35);--q98-edge:rgba(70,110,88,.55);--q98-shadow:rgba(12,40,29,.55)}
-
-/* Glyph-only relief: no button backgrounds, borders, or box shadows changed. */
-html body :is(#menuToggle,#themeToggle,#backSite,#tipToggle,#searchHelpOpen,.info-btn,.card-arrow,.q93-info) i,
-html body i:is(.fa-circle-info,.fa-info-circle,.event-info,.fa-bars,.fa-sun,.fa-moon){text-shadow:0 -1px 0 var(--q98-highlight),0 1px 0 var(--q98-edge),0 2px 2px var(--q98-shadow)!important}
-html body :is(#menuToggle,#themeToggle,#backSite,#tipToggle,#searchHelpOpen,.info-btn,.card-arrow) svg{filter:drop-shadow(0 -1px 0 var(--q98-highlight)) drop-shadow(0 1px 1px var(--q98-shadow))!important}
-html body #visitTheme#visitTheme{text-shadow:0 -1px 0 var(--q98-highlight),0 1px 0 var(--q98-edge),0 2px 2px var(--q98-shadow)!important}
-</style><style id="q127">html body :is(.event-card,.collapsible-card2)>.q78-photo{display:none!important}html body :is(.event-card,.collapsible-card2,.event-open,.card-header){background-image:none!important}html body :is(.event-open,.card-header) .title h3{display:flex!important;align-items:center!important;justify-content:center!important;gap:14px!important}html body :is(.event-open,.card-header) .title h3 i{margin:0!important;flex-shrink:0}html body :is(.event-dialog,.project-dialog)>header i{display:none!important}html body :is(.event-dialog,.project-dialog)>header>button{background:transparent!important;color:#244c3d!important;border:0!important;box-shadow:none!important;text-shadow:0 0 3px #fff,0 0 6px #fff!important}html body :is(.event-detail,.project-detail) p{line-height:1.55!important}</style></body></html>
+<p><strong>خطوات التنفيذ:</strong> جمع احتياجات المشاركين وإعداد معلومات موثوقة وتوجيه الأسئلة الفردية إلى الجهات المختصة.</p><p>المتابعة: توثيق النتائج وتحديد المسؤوليات ومراجعة الصعوبات وفق الموارد والتراخيص المتاحة.</p><p>الموارد المقترحة: مواد توعوية ومتدخلون مؤهلون. تُحدد المسؤوليات والتكاليف حسب الإمكانات والموافقات المتاحة.</p></div></div></article></div></section></main><dialog aria-labelledby="dialogTitle" class="dialog" id="detailDialog"><header class="dialog-hero"><img alt="" id="dialogImage"/><div class="dialog-heading"><div class="eyebrow" id="dialogKicker"></div><h2 id="dialogTitle"></h2></div><button aria-label="Fermer" class="dialog-close" id="dialogClose" type="button"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></header><details class="photo-attribution" hidden="" id="toubkalCredit"><summary data-ar="حقوق الصورة" data-fr="Crédits photo">Crédits photo</summary><p class="attribution-text">Toubkal — Dan Gold · <a href="https://commons.wikimedia.org/wiki/File:Toubkal_mountain_peak_(Unsplash).jpg" rel="noopener" target="_blank">Wikimedia Commons</a> · CC0</p></details><div class="dialog-meta" hidden="" id="dialogMeta"></div><nav class="tabs" id="dialogTabs" role="tablist"></nav><section class="dialog-content" id="dialogContent" role="tabpanel" tabindex="0"></section><footer class="dialog-foot"><a class="primary-action" href="contact.html" id="dialogAction">Contact</a></footer></dialog><script>(()=>{'use strict';const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));const root=document.documentElement;let lang=new URLSearchParams(location.search).get('lang')==='ar'?'ar':'fr';const ar=()=>lang==='ar';const icon=(name)=>`<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;const chevron='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';const moon='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z"/></svg>';const sun='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';const menu=$('#menuToggle'),drawer=$('#siteDrawer'),overlay=$('#drawerOverlay'),theme=$('#themeToggle'),dlg=$('#detailDialog');let previous=null,drawerPrevious=null;
+function setTheme(d){root.dataset.theme=d?'dark':'light';root.classList.toggle('dark',d);theme.innerHTML=d?sun:moon;theme.setAttribute('aria-pressed',String(d));theme.setAttribute('aria-label',ar()?(d?'الوضع الفاتح':'الوضع الداكن'):(d?'Mode clair':'Mode sombre'));try{localStorage.setItem('quboor-theme',d?'dark':'light');localStorage.setItem('quboor-dark',d?'1':'0')}catch(e){}}
+function setLang(l){lang=l;root.lang=l;root.dir=ar()?'rtl':'ltr';$$('[data-language]').forEach(x=>x.hidden=x.dataset.language!==l);$$('[data-fr][data-ar]').forEach(x=>x.textContent=x.dataset[l]);$$('[data-fr-href]').forEach(x=>x.href=x.dataset[l+'Href']);$('#language').setAttribute('aria-checked',String(ar()));menu.setAttribute('aria-label',ar()?'القائمة':'Menu');$('#drawerClose').setAttribute('aria-label',ar()?'إغلاق القائمة':'Fermer le menu');$('#drawerTitle').textContent=ar()?'القائمة':'Menu';$('#drawerNav').setAttribute('aria-label',ar()?'الأقسام':'Rubriques');$('#brand').href='index.html'+(ar()?'?lang=ar':'');$('#brand').setAttribute('aria-label',ar()?'الصفحة الرئيسية':'Accueil Quboor');document.title=$(`main [data-language="${l}"] h1`).textContent+' - Quboor';setTheme(root.dataset.theme==='dark');}
+function showDrawer(on){if(on)drawerPrevious=document.activeElement;drawer.classList.toggle('open',on);drawer.inert=!on;drawer.setAttribute('aria-hidden',String(!on));overlay.hidden=!on;menu.setAttribute('aria-expanded',String(on));document.body.classList.toggle('drawer-open',on);$('main').inert=on;$('.top-nav').inert=on;if(on)$('#drawerClose').focus();else if(drawerPrevious)drawerPrevious.focus()}
+let dark=false;try{dark=localStorage.getItem('quboor-theme')==='dark'||(!localStorage.getItem('quboor-theme')&&localStorage.getItem('quboor-dark')==='1')}catch(e){}setTheme(dark);setLang(lang);menu.onclick=()=>showDrawer(true);$('#drawerClose').onclick=overlay.onclick=()=>showDrawer(false);theme.onclick=()=>setTheme(root.dataset.theme!=='dark');$('#language').onclick=()=>{setLang(ar()?'fr':'ar');try{const u=new URL(location.href);if(ar())u.searchParams.set('lang','ar');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}showDrawer(false)};document.addEventListener('keydown',e=>{if(!drawer.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();showDrawer(false)}if(e.key==='Tab'){const a=$$('#siteDrawer button,#siteDrawer a[href]');const first=a[0],last=a.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+$$('img').forEach(img=>{const failed=()=>{img.hidden=true;if(img.classList.contains('logo'))$('.brand-text').hidden=false};img.addEventListener('error',failed);if(img.complete&&!img.naturalWidth)failed()});
+$$('.hero').forEach(hero=>{const images=Array.from(hero.querySelectorAll('.hero-media img')),counter=hero.querySelector('.hero-count');if(images.length<2)return;let i=0;function show(n){i=(n+images.length)%images.length;images.forEach((img,j)=>{img.hidden=j!==i});counter.textContent=(i+1)+' / '+images.length}hero.querySelector('.hero-prev').onclick=()=>show(i-1);hero.querySelector('.hero-next').onclick=()=>show(i+1)});
+function openCard(btn){previous=btn;const card=btn.closest('.q-card'),source=card.querySelector('.content-inner');const groups=[{name:ar()?'التقديم':'Présentation',nodes:[]}];for(const n of source.children){if(n.tagName==='H4'){groups.push({name:n.textContent.split(/[:：]/)[0].trim(),nodes:[n]})}else groups.at(-1).nodes.push(n)}dlg.dir=ar()?'rtl':'ltr';dlg.setAttribute('aria-label',btn.querySelector('h3').textContent);$('#dialogTitle').textContent=btn.querySelector('h3').textContent;$('#dialogKicker').textContent=btn.dataset.category;$('#dialogClose').setAttribute('aria-label',ar()?'إغلاق':'Fermer');const image=$('#dialogImage');image.hidden=false;image.src=btn.querySelector('img').getAttribute('src');image.alt=btn.querySelector('img').alt;const credit=$('#toubkalCredit');credit.hidden=!image.src.includes('Toubkal_mountain_peak');credit.open=false;image.onerror=()=>image.hidden=true;const meta=$('#dialogMeta');meta.replaceChildren();if(card.querySelector('.card-budget'))meta.append(card.querySelector('.card-budget').cloneNode(true));if(card.querySelector('.card-meta'))meta.append(card.querySelector('.card-meta').cloneNode(true));meta.hidden=!meta.childElementCount;const nav=$('#dialogTabs'),panel=$('#dialogContent');nav.replaceChildren();nav.setAttribute('aria-label',ar()?'تفاصيل':'Détails');function activate(i,focus=false){const tabs=Array.from(nav.children);tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1});panel.replaceChildren(...groups[i].nodes.map(n=>n.cloneNode(true)));panel.setAttribute('aria-labelledby',tabs[i].id);panel.scrollTop=0;if(focus)tabs[i].focus();tabs[i].scrollIntoView({block:'nearest',inline:'nearest'})}groups.forEach((g,i)=>{const t=document.createElement('button');t.type='button';t.role='tab';t.id='detail-tab-'+i;t.setAttribute('aria-controls','dialogContent');t.textContent=g.name;t.onclick=()=>activate(i);t.onkeydown=e=>{let j;if(e.key==='Home')j=0;else if(e.key==='End')j=groups.length-1;else if(e.key==='ArrowRight')j=(i+(ar()?-1:1)+groups.length)%groups.length;else if(e.key==='ArrowLeft')j=(i+(ar()?1:-1)+groups.length)%groups.length;else return;e.preventDefault();activate(j,true)};nav.append(t)});const cta=$('#dialogAction');cta.href=btn.dataset.href;cta.textContent=btn.dataset.action;dlg.showModal();activate(0);$('#dialogClose').focus({preventScroll:true});}
+$$('.card-trigger').forEach(btn=>btn.onclick=()=>openCard(btn));$('#dialogClose').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});dlg.addEventListener('close',()=>previous?.focus({preventScroll:true}));
+})();
+</script></body></html>
