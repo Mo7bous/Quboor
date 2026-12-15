@@ -866,8 +866,8 @@ nav.top-nav{border:0;border-bottom:2px solid var(--gold);margin-top:0}.welcome,.
 <textarea class="input" id="fr-c_message" placeholder="Détaillez votre demande..." required=""></textarea>
 </div>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px"/>
-<div id="fr-turnstile" style="min-width:0;max-width:100%"></div>
-<div id="fr-contactStatus" role="status" aria-live="polite" hidden></div>
+
+
 <div>
 <button class="btn" id="fr-c_generateBtn" type="submit">Envoyer le message</button>
 <button class="btn secondary" id="fr-c_clearBtn" type="button">Effacer</button>
@@ -900,8 +900,8 @@ nav.top-nav{border:0;border-bottom:2px solid var(--gold);margin-top:0}.welcome,.
 <textarea class="input" id="ar-c_message" placeholder="اشرح طلبك بالتفصيل..." required=""></textarea>
 </div>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px"/>
-<div id="ar-turnstile" style="min-width:0;max-width:100%"></div>
-<div id="ar-contactStatus" role="status" aria-live="polite" hidden></div>
+
+
 <div>
 <button class="btn" id="ar-c_generateBtn" type="submit">إرسال الرسالة</button>
 <button class="btn secondary" id="ar-c_clearBtn" type="button">مسح</button>
@@ -971,32 +971,25 @@ html body #siteDrawer#siteDrawer#siteDrawer#siteDrawer .group-grid a{box-sizing:
 html body #siteDrawer#siteDrawer#siteDrawer#siteDrawer .group-grid a span{font:inherit!important;letter-spacing:normal!important;margin:0!important;padding:0!important}
 html body #siteDrawer#siteDrawer#siteDrawer#siteDrawer .group-grid a svg{width:19px!important;height:19px!important;flex-shrink:0!important;margin:0!important}
 html body #siteDrawer#siteDrawer#siteDrawer#siteDrawer #language span{font-size:13px!important;line-height:1.2!important;padding:5px 2px!important}
-</style><script>
+</style><style>
+#qContactDialog{box-sizing:border-box;width:min(420px,96vw);max-width:96vw;padding:22px 12px;border:1px solid #bda477;border-radius:12px;background:#f5f5f5;color:#244c3d;text-align:center;box-shadow:0 12px 50px #0003;overflow:auto}#qContactDialog::backdrop{background:#10251dc0}#qContactDialog h2{font-size:20px;margin:0 0 12px;color:inherit}#qContactDialog p{font-size:15px;overflow-wrap:anywhere}#qContactWidget{width:100%;min-width:0;display:flex;justify-content:center}#qContactDialog button{background:#244c3d;color:#fff;border:0;padding:10px 20px;border-radius:7px}#qContactDialog [hidden]{display:none!important}
+</style><dialog id="qContactDialog" aria-labelledby="qContactTitle"><h2 id="qContactTitle"></h2><p id="qContactMessage" role="status" aria-live="polite"></p><div id="qContactWidget"></div><button type="button" id="qContactClose"></button></dialog>
+<script>
 (()=>{
 const endpoint='https://script.google.com/macros/s/AKfycbygz-Inl4U2Murr83PtxRRVeADsCjmm1p1_gmmCecIpgxP1voNVfqPSDzMLfQ8UC899/exec';
 const sitekey='0x4AAAAAAGwc8LdjU4D3-NGI';
-const states={};
-for(const l of ['fr','ar']){
- const a=l==='ar', f=document.getElementById(l+'-contactForm'), btn=document.getElementById(l+'-c_generateBtn'), clear=document.getElementById(l+'-c_clearBtn'), status=document.getElementById(l+'-contactStatus');
- const t=a?{send:'إرسال الرسالة',busy:'جارٍ الإرسال…',verify:'يرجى إكمال التحقق الأمني.',fail:'تعذر تأكيد الإرسال. تحقق من الاتصال قبل إعادة المحاولة.',reject:'لم يتم قبول الرسالة. يرجى التحقق من البيانات أو المحاولة لاحقًا.',ok:'تم استلام رسالتك بنجاح.',load:'تعذر تحميل التحقق الأمني. أعد تحميل الصفحة.'}:{send:'Envoyer le message',busy:'Envoi en cours…',verify:'Veuillez terminer la vérification de sécurité.',fail:'Impossible de confirmer l’envoi. Vérifiez votre connexion avant de réessayer.',reject:'Message refusé. Vérifiez vos informations ou réessayez plus tard.',ok:'Votre message a bien été reçu.',load:'La vérification de sécurité est indisponible. Rechargez la page.'};
- const st=states[l]={widget:null,token:'',busy:false};
- const show=(msg,ok=false)=>{status.hidden=false;status.textContent=msg;status.style.color=ok?'var(--ink)':'var(--muted)';};
- const reset=()=>{st.token='';if(st.widget!==null&&window.turnstile)window.turnstile.reset(st.widget);};
- st.render=()=>{if(st.widget!==null||!window.turnstile||!f.closest('details').open||f.closest('section').hidden)return;try{st.widget=window.turnstile.render('#'+l+'-turnstile',{sitekey,action:'contact',language:l,theme:'auto',size:'flexible',appearance:'interaction-only',callback:token=>{st.token=token;},'expired-callback':()=>{st.token='';},'error-callback':()=>{st.token='';show(t.load);}});}catch(e){show(t.load);}};
- st.loadError=()=>show(t.load);
- f.closest('details').addEventListener('toggle',st.render);
- clear.onclick=()=>{if(st.busy)return;f.reset();reset();status.hidden=true;};
- f.onsubmit=async e=>{e.preventDefault();if(st.busy||!f.reportValidity())return;st.render();if(!st.token){show(t.verify);return;}
- const get=k=>document.getElementById(l+'-c_'+k).value.trim();
- const body=new URLSearchParams({nom:get('name'),email:get('email'),sujet:get('subject'),message:get('message'),langue:l,website:f.elements.website.value,'cf-turnstile-response':st.token});
- st.busy=true;btn.disabled=clear.disabled=true;btn.textContent=t.busy;status.hidden=true;
- const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),30000);
- try{const r=await fetch(endpoint,{method:'POST',body,credentials:'omit',redirect:'follow',signal:controller.signal});if(!r.ok)throw Error('HTTP');const data=await r.json();if(data.success===true){f.reset();show(t.ok+(data.id?' '+String(data.id):''),true);}else if(data.success===false){show(!a&&typeof data.message==='string'?data.message:t.reject);}else{throw Error('Invalid response');}}
- catch(e){show(t.fail);}finally{clearTimeout(timer);st.busy=false;btn.disabled=clear.disabled=false;btn.textContent=t.send;reset();}
- };
-}
-window.quboorTurnstileReady=()=>Object.values(states).forEach(s=>s.render());
-window.quboorTurnstileError=()=>Object.values(states).forEach(s=>s.loadError());
-document.getElementById('language').addEventListener('click',()=>queueMicrotask(window.quboorTurnstileReady));
+const d=document.getElementById('qContactDialog'), title=document.getElementById('qContactTitle'), msg=document.getElementById('qContactMessage'), host=document.getElementById('qContactWidget'), close=document.getElementById('qContactClose');
+let active=null, widget=null, busy=false, generation=0, loadFailed=false;
+const words={fr:{verify:'Vérification de sécurité',wait:'Veuillez terminer la vérification Cloudflare.',sending:'Envoi en cours…',ok:'Message envoyé avec succès',received:'Votre message a bien été reçu.',ref:'Référence : ',error:'Envoi non confirmé',reject:'Message refusé. Réessayez plus tard.',fail:'Impossible de confirmer la réception. Vérifiez avant de renvoyer.',load:'Vérification indisponible. Fermez puis réessayez.',cancel:'Annuler',done:'Fermer'},ar:{verify:'التحقق الأمني',wait:'يرجى إكمال التحقق الأمني.',sending:'جارٍ الإرسال…',ok:'تم إرسال الرسالة بنجاح',received:'تم استلام رسالتك بنجاح.',ref:'المرجع: ',error:'لم يتم تأكيد الإرسال',reject:'لم يتم قبول الرسالة. حاول لاحقًا.',fail:'تعذر تأكيد الاستلام. تحقق قبل إعادة الإرسال.',load:'التحقق غير متاح. أغلق النافذة وحاول مجددًا.',cancel:'إلغاء',done:'إغلاق'}};
+function removeWidget(){generation++;if(widget!==null&&window.turnstile){try{turnstile.remove(widget)}catch(e){}}widget=null;host.replaceChildren();}
+function finish(h,m){removeWidget();title.textContent=h;msg.textContent=m;close.textContent=active.t.done;close.hidden=false;}
+function dismiss(){if(busy)return;removeWidget();d.close();active=null;}
+close.onclick=dismiss;d.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+async function send(token,g){if(!active||busy||g!==generation)return;const {f,l,t,btn,clear}=active;busy=true;btn.disabled=clear.disabled=true;close.hidden=true;title.textContent=t.sending;msg.textContent='';host.hidden=true;
+const get=k=>document.getElementById(l+'-c_'+k).value.trim();const body=new URLSearchParams({nom:get('name'),email:get('email'),sujet:get('subject'),message:get('message'),langue:l,website:f.elements.website.value,'cf-turnstile-response':token});const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+try{const r=await fetch(endpoint,{method:'POST',body,credentials:'omit',redirect:'follow',signal:controller.signal});if(!r.ok)throw Error('HTTP');const data=await r.json();if(data.success===true){f.reset();finish(t.ok,t.received+(data.id?' '+t.ref+String(data.id):''));}else if(data.success===false){finish(t.error,l==='fr'&&typeof data.message==='string'?data.message:t.reject);}else throw Error('response');}catch(e){finish(t.error,t.fail);}finally{clearTimeout(timer);busy=false;btn.disabled=clear.disabled=false;}}
+function render(){if(!active||busy||widget!==null||!window.turnstile)return;const g=++generation;try{widget=turnstile.render(host,{sitekey,action:'contact',language:active.l,theme:'auto',size:'flexible',appearance:'always',callback:token=>queueMicrotask(()=>send(token,g)),'error-callback':()=>{if(active&&g===generation&&!busy)finish(active.t.error,active.t.load)},'expired-callback':()=>{if(active&&g===generation&&!busy)finish(active.t.error,active.t.load)}});}catch(e){finish(active.t.error,active.t.load);}}
+for(const l of ['fr','ar']){const f=document.getElementById(l+'-contactForm'),btn=document.getElementById(l+'-c_generateBtn'),clear=document.getElementById(l+'-c_clearBtn');clear.onclick=()=>{if(!busy)f.reset()};f.onsubmit=e=>{e.preventDefault();if(active||busy||!f.reportValidity())return;const t=words[l];active={f,l,t,btn,clear};d.lang=l;d.dir=l==='ar'?'rtl':'ltr';title.textContent=t.verify;msg.textContent=t.wait;close.textContent=t.cancel;close.hidden=false;host.hidden=false;d.showModal();if(loadFailed)finish(t.error,t.load);else render();};}
+window.quboorTurnstileReady=render;window.quboorTurnstileError=()=>{loadFailed=true;if(active&&!busy)finish(active.t.error,active.t.load)};
 })();
 </script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=quboorTurnstileReady&amp;render=explicit" async defer onerror="quboorTurnstileError()"></script></body></html>
