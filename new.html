@@ -1393,12 +1393,12 @@ nav.top-nav{border:0;border-bottom:2px solid var(--gold);margin-top:0}.welcome,.
 
 <p class="gallery-description"><span data-ar="التقط صورة بهاتفك أو أضف صوراً للمتوفى وقبره. يمكنك إضافة خمس صور كحد أقصى." data-fr="Prenez une photo avec votre smartphone ou importez des images du défunt et de sa tombe. Vous pouvez ajouter jusqu’à cinq photos.">Prenez une photo avec votre smartphone ou importez des images du défunt et de sa tombe. Vous pouvez ajouter jusqu’à cinq photos.</span> <span aria-live="polite" id="photoCount"></span></p><div class="photo-carousel"><div id="photoGrid" tabindex="0"></div></div><div class="gallery-add"><button aria-controls="photoActions" aria-expanded="false" aria-label="Ajouter une photo / إضافة صورة" id="addPhotoToggle" type="button"><i class="fa-solid fa-plus"></i></button><div hidden="" id="photoActions"><button aria-label="Importer / استيراد" id="pickPhotos" title="Importer / استيراد" type="button"><i class="fa-solid fa-upload"></i></button><button aria-label="Appareil photo / الكاميرا" id="takePhoto" title="Appareil photo / الكاميرا" type="button"><i class="fa-solid fa-camera"></i></button></div></div><p aria-live="polite" id="photoStatus"></p></div><div class="step" id="reviewStep"><div class="step-indicator" data-ar="ملخص الطلب" data-fr="Récapitulatif de la demande">Récapitulatif de la demande</div><div id="reviewContent"></div><div class="qv-consent"><label for="consent"><input id="consent" required="" type="checkbox"/><span data-ar="أؤكد أن المعلومات مقدمة بحسن نية وأنني مخول بمشاركة الصور والوثائق المضافة." data-fr="Je confirme que les informations sont fournies de bonne foi et que je suis autorisé à partager les photos et documents ajoutés.">Je confirme que les informations sont fournies de bonne foi et que je suis autorisé à partager les photos et documents ajoutés.</span></label></div></div>
 <div class="gallery-hint" id="galleryHint"></div><!-- Final message -->
-<div aria-labelledby="confirmationTitle" aria-modal="true" class="thank-you" id="thankYou" role="dialog" tabindex="-1"><div class="confirmation-card"><h2 data-ar="تم إرسال المساهمة" data-fr="Contribution envoyée" id="confirmationTitle">Contribution envoyée</h2><p id="confirmationGreeting"></p><p id="confirmationReceived"></p><p id="confirmationReference"></p><p id="confirmationPrayer"></p><p data-ar="جزاكم الله خيراً على مساهمتكم وثقتكم." data-fr="Qu’Allah vous récompense pour votre contribution et votre confiance.">Qu’Allah vous récompense pour votre contribution et votre confiance.</p><p id="confirmationFollowup" data-ar="سنتواصل معكم بمجرد اعتماد طلبكم ونشره." data-fr="Nous vous contacterons dès que votre demande aura été validée et publiée.">Nous vous contacterons dès que votre demande aura été validée et publiée.</p><button data-ar="إغلاق" data-fr="Fermer" id="closeConfirmation" type="button">Fermer</button></div></div>
-<!-- V23: transmission modal, independent of the final receipt. -->
+
+<!-- V41: single modal, continuous backdrop and animated receipt. -->
 <dialog id="cemeteryDialog" aria-labelledby="cemeteryDialogTitle"><div class="qCemeteryHead"><h2 id="cemeteryDialogTitle" data-fr="Choisir un cimetière" data-ar="اختيار المقبرة">Choisir un cimetière</h2><button id="cemeteryClose" type="button" aria-label="Fermer">×</button></div><input id="cemeterySearch" type="search" autocomplete="off" data-fr-placeholder="Rechercher un cimetière ou une ville" data-ar-placeholder="ابحث عن مقبرة أو مدينة" placeholder="Rechercher un cimetière ou une ville" aria-label="Rechercher un cimetière ou une ville"/><div id="cemeteryOptions" role="listbox" aria-labelledby="cemeteryDialogTitle"></div><p id="cemeteryEmpty" hidden data-fr="Aucun résultat." data-ar="لا توجد نتائج.">Aucun résultat.</p></dialog>
 <dialog id="affiliationDialog" aria-labelledby="affiliationDialogTitle"><div class="qCemeteryHead"><h2 id="affiliationDialogTitle" data-fr="Choisir un lien d’affiliation" data-ar="اختيار صلة القرابة">Choisir un lien d’affiliation</h2><button id="affiliationClose" type="button" aria-label="Fermer">×</button></div><input id="affiliationSearch" type="search" autocomplete="off" data-fr-placeholder="Rechercher une relation" data-ar-placeholder="ابحث عن صلة القرابة" placeholder="Rechercher une relation" aria-label="Rechercher une relation"/><div id="affiliationOptions" role="listbox" aria-labelledby="affiliationDialogTitle"></div><p id="affiliationEmpty" hidden data-fr="Aucun résultat." data-ar="لا توجد نتائج.">Aucun résultat.</p></dialog>
 <dialog id="professionDialog" aria-labelledby="professionDialogTitle"><div class="qCemeteryHead"><h2 id="professionDialogTitle" data-fr="Choisir une profession" data-ar="اختيار المهنة">Choisir une profession</h2><button id="professionClose" type="button" aria-label="Fermer">×</button></div><input id="professionSearch" type="search" autocomplete="off" data-fr-placeholder="Rechercher une profession" data-ar-placeholder="ابحث عن مهنة" placeholder="Rechercher une profession" aria-label="Rechercher une profession"/><div id="professionOptions" role="listbox" aria-labelledby="professionDialogTitle"></div><p id="professionEmpty" hidden data-fr="Aucun résultat." data-ar="لا توجد نتائج.">Aucun résultat.</p></dialog>
-<dialog id="qSendingDialog" aria-labelledby="qSendingTitle" aria-describedby="qSendingHint" class="confirmation-card" tabindex="-1"><h2 id="qSendingTitle" data-fr="Envoi en cours" data-ar="جارٍ إرسال المساهمة">Envoi en cours</h2><p id="qSendingStage" role="status" aria-live="polite"></p><progress id="qSendingProgress" max="100" value="0" aria-label="Progression estimée de l’envoi" data-fr-label="Progression estimée de l’envoi" data-ar-label="التقدم التقديري للإرسال"></progress><p id="qSendingHint" data-fr="L’envoi peut prendre quelques secondes, comptez environ 30 secondes selon votre connexion et la taille des photos." data-ar="قد يستغرق الإرسال بعض الوقت، حوالي 30 ثانية حسب سرعة الاتصال وحجم الصور.">L’envoi peut prendre quelques secondes, comptez environ 30 secondes selon votre connexion et la taille des photos.</p><p class="qSendingWarning" data-fr="Veuillez ne pas fermer ni actualiser cette page avant la confirmation de réception." data-ar="يرجى عدم إغلاق هذه الصفحة أو تحديثها قبل تأكيد الاستلام.">Veuillez ne pas fermer ni actualiser cette page avant la confirmation de réception.</p></dialog>
+<dialog id="qSendingDialog" aria-labelledby="qSendingTitle" aria-describedby="qSendingHint" class="confirmation-card" tabindex="-1"><div id="qSendingPanel"><h2 id="qSendingTitle" data-fr="Envoi en cours" data-ar="جارٍ إرسال المساهمة">Envoi en cours</h2><p id="qSendingStage" role="status" aria-live="polite"></p><progress id="qSendingProgress" max="100" value="0" aria-label="Progression estimée de l’envoi" data-fr-label="Progression estimée de l’envoi" data-ar-label="التقدم التقديري للإرسال"></progress><p id="qSendingHint" data-fr="L’envoi peut prendre quelques secondes, comptez environ 30 secondes selon votre connexion et la taille des photos." data-ar="قد يستغرق الإرسال بعض الوقت، حوالي 30 ثانية حسب سرعة الاتصال وحجم الصور.">L’envoi peut prendre quelques secondes, comptez environ 30 secondes selon votre connexion et la taille des photos.</p><p class="qSendingWarning" data-fr="Veuillez ne pas fermer ni actualiser cette page avant la confirmation de réception." data-ar="يرجى عدم إغلاق هذه الصفحة أو تحديثها قبل تأكيد الاستلام.">Veuillez ne pas fermer ni actualiser cette page avant la confirmation de réception.</p></div><div class="thank-you" id="thankYou"><div class="confirmation-card"><h2 data-ar="تم إرسال المساهمة" data-fr="Contribution envoyée" id="confirmationTitle">Contribution envoyée</h2><p id="confirmationGreeting"></p><p id="confirmationReceived"></p><p id="confirmationReference"></p><p id="confirmationPrayer"></p><p data-ar="جزاكم الله خيراً على مساهمتكم وثقتكم." data-fr="Qu’Allah vous récompense pour votre contribution et votre confiance.">Qu’Allah vous récompense pour votre contribution et votre confiance.</p><p id="confirmationFollowup" data-ar="سنتواصل معكم بمجرد اعتماد طلبكم ونشره." data-fr="Nous vous contacterons dès que votre demande aura été validée et publiée.">Nous vous contacterons dès que votre demande aura été validée et publiée.</p><button data-ar="إغلاق" data-fr="Fermer" id="closeConfirmation" type="button">Fermer</button></div></div></dialog>
 <!-- Controls -->
 <div hidden="" id="formError" role="alert"></div><div class="controls">
 <button data-ar="خروج" data-fr="Quitter" id="cancelBtn">Quitter</button>
@@ -1429,7 +1429,7 @@ function originalRenderPhotos(){$('photoCount').textContent='('+photos.length+' 
 async function compress(f){const u=URL.createObjectURL(f),im=new Image();try{im.src=u;await im.decode();let scale=Math.min(1,2400/Math.max(im.width,im.height)),q=.9;const c=document.createElement('canvas');for(let i=0;i<30;i++){c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(blob&&blob.size<=4000000)return new File([blob],'Quboor-'+uid+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg',{type:'image/jpeg'});if(q>.5)q-=.1;else scale*=.75;}throw Error('compression');}finally{URL.revokeObjectURL(u)}}
 async function addPhotos(e){if(busy)return;qClearErrorFor($('addPhotoToggle'));$('photoStatus').textContent='';let failed=false;busy=true;renderPhotos();for(const f of Array.from(e.target.files).slice(0,5-photos.length)){try{photos.push(await compress(f));photoKinds.push(defaultPhotoKinds[photos.length-1]);}catch{failed=true;}}e.target.value='';busy=false;renderPhotos();saveDraft();if(failed)setError(['Une image n’a pas pu être traitée.','تعذرت معالجة صورة.'],$('addPhotoToggle'));} function closePhotoActions(){$('photoActions').hidden=true;$('addPhotoToggle').setAttribute('aria-expanded','false');} $('addPhotoToggle').onclick=()=>{const p=$('photoActions');p.hidden=!p.hidden;$('addPhotoToggle').setAttribute('aria-expanded',String(!p.hidden));};$('pickPhotos').onclick=()=>{closePhotoActions();$('uploadInput').click();};$('takePhoto').onclick=()=>{closePhotoActions();$('cameraInput').click();};$('uploadInput').onchange=$('cameraInput').onchange=addPhotos;
 let confirmed=false;
-function showConfirmation(){
+async function showConfirmation(){
  const d=lastRecord?.declarant,p=lastRecord?.person;
  const name=[d?.firstname??$('userFirstName').value,d?.lastname??$('userLastName').value].map(x=>x.trim()).filter(Boolean).join(' ');
  const deceased=[p?.firstname??$('firstname').value,p?.lastname??$('lastname').value].map(x=>x.trim()).filter(Boolean).join(' ');
@@ -1439,7 +1439,18 @@ function showConfirmation(){
  $('confirmationReference').textContent=tr('Référence unique (UID) : ','المعرّف الفريد (UID): ');
  const code=document.createElement('bdi');code.dir='ltr';code.textContent=publicUid;$('confirmationReference').append(code);
  $('confirmationPrayer').textContent=tr('Qu’Allah lui fasse miséricorde, lui accorde Son pardon, illumine sa tombe et l’accueille dans le plus haut degré du Paradis.','نسأل الله للفقيد أو الفقيدة الرحمة والمغفرة ونور القبر والفوز بالفردوس الأعلى.');
- $('thankYou').classList.add('active');document.body.style.overflow='hidden';$('closeConfirmation').focus();
+ const dialog=$('qSendingDialog'), waiting=$('qSendingPanel'), receipt=$('thankYou');
+ const oldHeight=dialog.getBoundingClientRect().height;
+ await qModalAnimate(waiting,[{opacity:1},{opacity:0}],160);
+ waiting.hidden=true;
+ receipt.classList.add('active');
+ dialog.setAttribute('aria-labelledby','confirmationTitle');dialog.removeAttribute('aria-describedby');
+ const newHeight=dialog.getBoundingClientRect().height;
+ dialog.scrollTop=0;
+ $('closeConfirmation').focus({preventScroll:true});
+ await Promise.all([qModalAnimate(receipt,[{opacity:0},{opacity:1}],220),qModalAnimate(dialog,[{height:oldHeight+'px'},{height:newHeight+'px'}],220)]);
+ clearTimeout(qConfirmationTimer);
+ qConfirmationTimer=setTimeout(()=>{$('closeConfirmation').click();},10000);
 }
 
 /* Contribution workflow */
@@ -1656,14 +1667,20 @@ async function qPrepareContribution(record){
  return JSON.stringify({...wire,contribution_id:record.contribution_id,created_at:record.created_at,consent:record.consent});
 }
 function qSendingStage(fr,ar){$('qSendingStage').textContent=tr(fr,ar);}
-let qSendingTimer=null,qSendingStart=0,qSendingAck=false;
+let qSendingTimer=null,qSendingStart=0,qSendingAck=false,qConfirmationTimer=null;
+// No transition delay for users who prefer reduced motion; animation failure is non-blocking.
+async function qModalAnimate(element,frames,duration){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||typeof element.animate!=='function')return;
+ let animation;
+ try{animation=element.animate(frames,{duration,easing:'ease-in-out',fill:'both'});await animation.finished;}catch{}finally{if(animation)animation.cancel();}
+}
 // Elapsed-time estimate only: reaches 90% around 30 seconds; capped at 98% until a verified receipt.
 function qEstimatedProgress(elapsed){const seconds=Math.max(0,elapsed)/1000;return seconds<=30?2+88*seconds/30:Math.min(98,90+8*(1-Math.exp(-(seconds-30)/22)));}
 function qUpdateSending(){if(qSendingAck)return;$('qSendingProgress').value=qEstimatedProgress(performance.now()-qSendingStart);}
-function qOpenSending(){clearInterval(qSendingTimer);qSendingAck=false;qSendingStart=performance.now();const bar=$('qSendingProgress');bar.value=2;bar.setAttribute('aria-label',tr('Progression estimée de l’envoi','التقدم التقديري للإرسال'));qSendingStage('Préparation de votre contribution…','جارٍ تجهيز مساهمتكم…');$('qSendingDialog').showModal();qSendingTimer=setInterval(qUpdateSending,100);}
+function qOpenSending(){clearInterval(qSendingTimer);clearTimeout(qConfirmationTimer);qConfirmationTimer=null;const dialog=$('qSendingDialog');dialog.classList.remove('q-confirmation-closing');dialog.setAttribute('aria-labelledby','qSendingTitle');dialog.setAttribute('aria-describedby','qSendingHint');$('thankYou').classList.remove('active');$('qSendingPanel').hidden=false;qSendingAck=false;qSendingStart=performance.now();const bar=$('qSendingProgress');bar.value=2;bar.setAttribute('aria-label',tr('Progression estimée de l’envoi','التقدم التقديري للإرسال'));qSendingStage('Préparation de votre contribution…','جارٍ تجهيز مساهمتكم…');$('qSendingDialog').showModal();qSendingTimer=setInterval(qUpdateSending,100);}
 function qCompleteSending(){qSendingAck=true;clearInterval(qSendingTimer);qSendingTimer=null;$('qSendingProgress').value=100;}
 function qCloseSending(){clearInterval(qSendingTimer);qSendingTimer=null;const d=$('qSendingDialog');if(d.open)d.close();}
-$('qSendingDialog').addEventListener('cancel',e=>e.preventDefault());
+$('qSendingDialog').addEventListener('cancel',e=>{e.preventDefault();if(confirmed)$('closeConfirmation').click();});
 window.addEventListener('beforeunload',e=>{if(saving){e.preventDefault();e.returnValue='';}});
 async function qSendContribution(record){
  if(location.protocol!=='https:'||location.hostname!=='quboor.org')throw Error('Domain');
@@ -1684,11 +1701,19 @@ $('nextBtn').onclick=async()=>{if(!ready||busy||saving||confirmed)return;if(curr
  const receipt=await qSendContribution(r);r.delivery_status='received';r.sent_at=receipt.received_at||new Date().toISOString();r.server_reference=receipt.id;
  qCompleteSending();qSendingStage('Réception confirmée, mise à jour de votre historique…','تم تأكيد الاستلام، جارٍ تحديث سجل المساهمات…');
  try{await commitContribution(r,editRecordId,activeDraftId);}catch{qCloseSending();setError(['Réception confirmée par Quboor (UID : '+r.uid+'), mais historique local non mis à jour. Réessayez sans modifier le brouillon.','تم الاستلام (UID: '+r.uid+') لكن لم يتم تحديث السجل المحلي. أعد المحاولة دون تعديل المسودة.']);return;}
- lastRecord=r;confirmed=true;qCloseSending();hideSaveToast();showConfirmation();document.dispatchEvent(new Event('q-step'));
+ lastRecord=r;confirmed=true;hideSaveToast();await showConfirmation();document.dispatchEvent(new Event('q-step'));
  }catch{qCloseSending();setError(['Envoi non confirmé. Vos données restent dans le formulaire. Le brouillon est conservé si le stockage local est disponible. Vous pouvez réessayer.','لم يتم تأكيد الإرسال. تبقى بياناتك في النموذج وتُحفظ المسودة إذا كان التخزين المحلي متاحاً. يمكنك إعادة المحاولة.']);}
- finally{qCloseSending();saving=false;$('consent').disabled=false;$('nextBtn').disabled=confirmed;$('backBtn').disabled=confirmed;$('cancelBtn').disabled=confirmed;$('nextBtn').textContent=tr('Confirmer','تأكيد');}};
-$('closeConfirmation').onclick=async()=>{if(saving)return;ready=false;$('continueInitial').disabled=true;$('thankYou').classList.remove('active');document.body.style.overflow='';try{await returnHome();}finally{ready=true;$('continueInitial').disabled=false;$('continueInitial').focus();}};
-$('thankYou').addEventListener('keydown',e=>{if(e.key==='Escape')$('closeConfirmation').click();if(e.key==='Tab'){e.preventDefault();$('closeConfirmation').focus();}});
+ finally{if(!confirmed)qCloseSending();saving=false;$('consent').disabled=false;$('nextBtn').disabled=confirmed;$('backBtn').disabled=confirmed;$('cancelBtn').disabled=confirmed;$('nextBtn').textContent=tr('Confirmer','تأكيد');}};
+$('closeConfirmation').onclick=async()=>{
+ if(saving||!confirmed||!ready)return;
+ ready=false;clearTimeout(qConfirmationTimer);qConfirmationTimer=null;$('continueInitial').disabled=true;
+ const dialog=$('qSendingDialog');
+ dialog.classList.add('q-confirmation-closing');
+ await qModalAnimate(dialog,[{opacity:1},{opacity:0}],180);
+ qCloseSending();$('thankYou').classList.remove('active');dialog.classList.remove('q-confirmation-closing');
+ try{await returnHome();}finally{ready=true;$('continueInitial').disabled=false;$('continueInitial').focus();}
+};
+$('thankYou').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();$('closeConfirmation').focus();}});
 for(const k of [...fieldIds,'consent','manualGPS']){$(k).addEventListener('input',()=>{qClearErrorFor($(k));$(k).removeAttribute('aria-invalid');scheduleSave();});$(k).addEventListener('change',()=>{qClearErrorFor($(k));saveDraft();});}
 /* V22 — localize the consent validation message, including an already visible error. */
 const qConsentRequiredMessage=['Veuillez confirmer votre déclaration avant de continuer.','يرجى تأكيد إقراركم قبل المتابعة.'];
@@ -2182,5 +2207,15 @@ html[data-theme=dark] #qPlaceManual input{background:#1b3026!important;color:var
 })();
 
 </script>
+<style id="quboor-v41-smooth-receipt">
+#qSendingDialog #qSendingPanel[hidden]{display:none!important}
+#qSendingDialog #thankYou{display:none;position:static;inset:auto;z-index:auto;width:100%;padding:0;background:transparent;backdrop-filter:none;text-align:center}
+#qSendingDialog #thankYou.active{display:block}
+#qSendingDialog #thankYou .confirmation-card{width:100%;max-height:none;overflow:visible;background:transparent;color:inherit;border:0;padding:0;box-shadow:none}
+#qSendingDialog #thankYou h2{margin:12px 0}
+#qSendingDialog::backdrop{transition:background-color .18s ease-in-out}
+#qSendingDialog.q-confirmation-closing::backdrop{background-color:transparent}
+@media(prefers-reduced-motion:reduce){#qSendingDialog::backdrop{transition:none}}
+</style>
 </body>
 </html>
